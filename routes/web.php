@@ -41,10 +41,16 @@ Route::post('/lender-profile', [LenderProfileController::class, 'store'])->name(
 Route::get('/borrower-info-form', [BorrowerProfileController::class, 'create'])->name('borrower-profile.create');
 Route::post('/borrower-profile', [BorrowerProfileController::class, 'store'])->name('borrower-profile.store');
 
+
+//lender create loanpackage 
+//Route::get('/create-loanpackage',[LenderProfileController::class, 'createLoanPackage'])->name(.....);
+//Route::post.....
+
 //dashboard redirect after sign up 
 Route::get('/dashboard/borrower', function () {
     return view('dashboard.borrower.index');
 })->name('dashboard.borrower')->middleware(['auth']);
+
 
 Route::get('/dashboard/lender', function () {
     return view('dashboard.lender.index');
