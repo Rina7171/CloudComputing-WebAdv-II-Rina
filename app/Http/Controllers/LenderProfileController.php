@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use App\Models\LenderProfile;
+use Illuminate\Validation\Rule;
 
 class LenderProfileController extends Controller
 {
@@ -32,6 +33,11 @@ class LenderProfileController extends Controller
         try {
             // Get the authenticated user
             $user = request()->user();
+            //corect guard for suthenthication 
+            //$user = auth()->guard('lender')->user();
+            //if (!$user) {
+                //return redirect()->route('login')->with('error', 'You must be logged in as a lender.');
+            //}
 
             if (!$user) {
                 return redirect()->back()->with('error', 'You must be logged in to complete this action.');
@@ -74,29 +80,39 @@ class LenderProfileController extends Controller
             'amount'=>'required|numeric',
             'interest_rate'=>'required|numeric',
             'duration'=>'required|integer',
-            'payment_frequency'=>['requireed', Rule::in(['monthly', 'weekly'])]
+            'payment_frequency'=>['required', Rule::in(['monthly', 'weekly'])]
         ]);
 
         //get the logged-in lender from the lender guard
         $lender=auth()->guard('lender')->user();
+
+        if (!$lender) {
+            return redirect()->route('login')->with('error', 'You must be logged in as a lender.');
+        }
 
         //using loanpackages() relationship in the LoanPackage model 
         //it will automatically set lender_id 
         $lender->loanPackages()->create([
             'loan_name'=>$request->loan_name,
             'amount'=>$request->amount,
-            'interest_rate'=>$rquesst->interest_rate,
+            'interest_rate'=>$rquest->interest_rate,
             'duration'=>$request->duration,
             'payment_frequency'=>$request->payment_frequency,
         ]);
-        return redirect()->route('lender.my-loans')->with('succes','Loan Package Created'); //pel redirect ng kir tv kleng lender's loan del puk kort ban drop loan klun eng 
+        return redirect()->route('lender.my-loans')->with('success','Loan Package Created'); //pel redirect ng kir tv kleng lender's loan del puk kort ban drop loan klun eng 
     }
+
+    //show all the loan package created by this lender
 
     public function myLoanPackages(){
         //get all the loan package for the current;y logged in lender 
         $lender = auth()->guard('lender')->user();
+        if (!$lender) {
+            return redirect()->route('login')->with('error', 'Unauthorized access.');
+        }
         $myLoans = $lender->loanPackages;
         return view('lender.my-loans', compact('myLoans'));
+        //this will retrieve all loan packages for currently logged-in lender
     }
     
     

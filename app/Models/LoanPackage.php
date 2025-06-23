@@ -17,7 +17,7 @@ class LoanPackage extends Model
     ];
     public $timestamps = false;
     //loanpackage muy ng bos lender id ng 
-    public function loanPackages(){
+    public function lender(){
         return $this->belongsTo(LenderProfile::class,'lender_id');
     }
 }
