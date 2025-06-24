@@ -6,7 +6,7 @@
 </head>
 
 <body class="font-sans antialiased">
-    <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
+    <div class="min-h-screen w-full flex flex-col bg-gray-100">
         {{$slot}}
     </div>
 </body>
