@@ -46,6 +46,11 @@ Route::post('/borrower-profile', [BorrowerProfileController::class, 'store'])->n
 //Route::get('/create-loanpackage',[LenderProfileController::class, 'createLoanPackage'])->name(.....);
 //Route::post.....
 
+//view all their own loan package 
+//Route::get('/lender/my-loans', [LenderProfileController::class, 'myLoanPackages'])->name('lender.my-loans');
+
+
+
 //dashboard redirect after sign up 
 Route::get('/dashboard/borrower', function () {
     return view('dashboard.borrower.index');
