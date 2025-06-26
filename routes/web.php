@@ -61,5 +61,12 @@ Route::get('/dashboard/lender', function () {
     return view('dashboard.lender.index');
 })->name('dashboard.lender')->middleware(['auth']);
 
+// Borrower pages
+Route::middleware(['auth'])->prefix('borrower')->name('borrower.')->group(function () {
+    // Loan tracking for borrower user page
+    Route::get('/loans-tracking', [BorrowerProfileController::class, 'index'])->name('loans-tracking');
+});
+
+
 
 require __DIR__ . '/auth.php';
