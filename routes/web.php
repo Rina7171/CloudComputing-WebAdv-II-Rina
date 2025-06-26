@@ -56,6 +56,6 @@ Route::get('/borrower/profile', [BorrowerProfileController::class, 'index'])->na
 Route::get('/dashboard/lender', function () {
     return view('dashboard.lender.index');
 })->name('dashboard.lender')->middleware(['auth']);
-
+Route::get('/lender/profile', [LenderProfileController::class, 'index'])->name('lender-profile.index');
 
 require __DIR__ . '/auth.php';
