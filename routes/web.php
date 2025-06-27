@@ -89,6 +89,11 @@ Route::middleware(['auth'])->prefix('lender')->name('lender.')->group(function (
     Route::get('/payment-tracking', function () {
         return view('lender.payment-tracking');
     })->name('payment-tracking');
+
+    // Create loan package page
+    Route::get('/create-loan-package', function () {
+        return view('lender.create');
+    })->name('create-loan-package');
 });
 
 
