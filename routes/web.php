@@ -86,9 +86,13 @@ Route::middleware(['auth'])->prefix('borrower')->name('borrower.')->group(functi
     })->name('loans.history');
 });
 
-// Lender Profile
-Route::get('/lender/profile', [LenderProfileController::class, 'index'])->name('lender-profile.index');
-
+// Lender pages
+Route::middleware(['auth'])->prefix('lender')->name('lender.')->group(function () {
+    // Payment tracking page
+    Route::get('/payment-tracking', function () {
+        return view('lender.payment-tracking');
+    })->name('payment-tracking');
+});
 
 
 require __DIR__ . '/auth.php';
