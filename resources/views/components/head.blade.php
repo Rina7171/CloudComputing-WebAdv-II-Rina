@@ -16,3 +16,13 @@
 @vite(['resources/css/app.css', 'resources/js/app.js'])
 
 @yield('styles')
+
+<style>
+    .custom-bg {
+        background-color: #D9D9D9;
+    }
+
+    .bg-green {
+        background-color: #1E5128;
+    }
+</style>
