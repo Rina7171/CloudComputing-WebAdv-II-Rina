@@ -68,6 +68,22 @@ Route::get('/lender/dashboard', function () {
 Route::middleware(['auth'])->prefix('borrower')->name('borrower.')->group(function () {
     // Loan tracking for borrower user page
     Route::get('/loans-tracking', [BorrowerProfileController::class, 'index'])->name('loans-tracking');
+
+    // Loan detail page
+    Route::get('/loans/{id}', function ($id) {
+        // Later this will be replaced with controller logic to fetch the specific loan
+        return view('borrower.loan-detail', ['loan_id' => $id]);
+    })->name('loans.show');
+
+    // Active loans page
+    Route::get('/loans/active', function () {
+        return view('borrower.loans.active');
+    })->name('loans.active');
+
+    // Loan history page
+    Route::get('/loans/history', function () {
+        return view('borrower.loans.history');
+    })->name('loans.history');
 });
 
 
