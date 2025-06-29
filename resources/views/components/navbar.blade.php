@@ -8,11 +8,11 @@
         </div>
 
         <!-- Navigation Links -->
-        <div class="flex sm:block ">
-            <div class="flex gap-4 items-center justify-center">
-                <a href="#section2" class="text-gray-700 hover:text-gray-900 font-medium">Loan List</a>
-                <a href="#" class="text-gray-700 hover:text-gray-900 font-medium">Tracking</a>
-                <a href="#section4" class="text-gray-700 hover:text-gray-900 font-medium">Loan History</a>
+        <div class=" sm:block ">
+            <div class="flex gap-4 items-center">
+                <a href="#" class="text-gray-700 hover:text-gray-900 font-medium">Loan List</a>
+                <a href="/borrower/loans-tracking" class="text-gray-700 hover:text-gray-900 font-medium">Tracking</a>
+                <a href="#" class="text-gray-700 hover:text-gray-900 font-medium">Loan History</a>
                 <!-- Profile Avatar -->
                 <div
                     class="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center cursor-pointer hover:bg-gray-700">

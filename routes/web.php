@@ -63,6 +63,13 @@ Route::get('/borrower/profile', [BorrowerProfileController::class, 'index'])->na
 Route::get('/lender/dashboard', function () {
     return view('dashboard.lender.index');
 })->name('dashboard.lender')->middleware(['auth']);
-Route::get('/lender/profile', [LenderProfileController::class, 'index'])->name('lender-profile.index');
+
+// Borrower pages
+Route::middleware(['auth'])->prefix('borrower')->name('borrower.')->group(function () {
+    // Loan tracking for borrower user page
+    Route::get('/loans-tracking', [BorrowerProfileController::class, 'index'])->name('loans-tracking');
+});
+
+
 
 require __DIR__ . '/auth.php';
