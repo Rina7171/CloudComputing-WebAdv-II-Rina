@@ -37,7 +37,6 @@ Route::get('/lender-info-form', [LenderProfileController::class, 'create'])->nam
 Route::post('/lender-profile', [LenderProfileController::class, 'store'])->name('lender-profile.store');
 
 //borrowerinfoform
-
 Route::get('/borrower-info-form', [BorrowerProfileController::class, 'create'])->name('borrower-profile.create');
 Route::post('/borrower-profile', [BorrowerProfileController::class, 'store'])->name('borrower-profile.store');
 
@@ -52,12 +51,16 @@ Route::post('/borrower-profile', [BorrowerProfileController::class, 'store'])->n
 
 
 //dashboard redirect after sign up 
-Route::get('/dashboard/borrower', function () {
+Route::get('/borrower/dashboard', function () {
     return view('dashboard.borrower.index');
 })->name('dashboard.borrower')->middleware(['auth']);
+Route::get('/borrower/profile', [BorrowerProfileController::class, 'index'])->name('borrower.profile');
+
+Route::get('/borrower/profile', [BorrowerProfileController::class, 'index'])->name('borrower-profile.index');
 
 
-Route::get('/dashboard/lender', function () {
+
+Route::get('/lender/dashboard', function () {
     return view('dashboard.lender.index');
 })->name('dashboard.lender')->middleware(['auth']);
 
