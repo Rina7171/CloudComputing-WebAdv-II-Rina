@@ -70,6 +70,9 @@ Route::middleware(['auth'])->prefix('borrower')->name('borrower.')->group(functi
     Route::get('/loans-tracking', [BorrowerProfileController::class, 'index'])->name('loans-tracking');
 });
 
+// Lender Profile
+Route::get('/lender/profile', [LenderProfileController::class, 'index'])->name('lender-profile.index');
+
 
 
 require __DIR__ . '/auth.php';
