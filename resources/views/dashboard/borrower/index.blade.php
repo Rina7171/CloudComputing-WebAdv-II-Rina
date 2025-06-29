@@ -1,37 +1,38 @@
 <x-dashboard>
     <x-navbar></x-navbar>
     <!-- main content -->
-    <div class="w-full px-6 mb-8 mt-8 space-y-8">
+    <div class="px-8 mb-8 mt-6">
         <!-- section 1 -->
-        <div id="section1" class="flex flex-row max-w-6xl mx-auto sm:flex-col items-center justify-center ">
-            <!-- first div -->
-            <div class="flex-1 bg-white rounded-lg border border-gray-200 p-6 shadow-sm flex flex-row justify-between items-center">
+        <div id="section1" class="flex flex-row sm:flex-col items-center justify-center space-x-8 mb-8 mx-auto">
+            <!-- First div -->
+            <div style="width:34rem; height:12rem; gap:4rem; margin-right:90px" class="mr-6 bg-white rounded-lg border border-gray-200 shadow-sm flex flex-row justify-center items-center px-6">
+
                 <div>
-                    <h2 class="text-xl font-semibold text-gray-900 mb-2">Your Active Loan</h2>
-                    <span class="text-gray-600">Active package remaining</span>
+                    <h1 class="text-xl font-semibold text-gray-900 mb-1">Your Active Loan</h1>
+                    <span class="text-gray-600 text-sm">Active package remaining</span>
                 </div>
 
-                <div class="flex items-center">
-                    <span class="text-4xl font-bold text-gray-900">3</span>
+                <div>
+                    <span class="text-5xl font-bold text-gray-900 ">3</span>
                 </div>
             </div>
 
-            <!-- second div -->
-            <div class="flex-1 bg-white rounded-lg border border-gray-200 p-6 shadow-sm flex items-center justify-between">
-                <div class="flex-1 ">
-                    <h2 class="text-xl font-semibold text-gray-900 mb-2">@YiyiK</h2>
-                    <p class="text-gray-600">Review your last borrower</p>
+            <!-- Second div -->
+            <div style="width:34rem; height:12rem; gap:4rem" class="w-64 h-48 bg-white rounded-lg border border-gray-200 p-6 shadow-sm flex items-center justify-center">
+                <div>
+                    <h2 class="text-4xl font-bold text-gray-900 mb-3">@YiyiK</h2>
+                    <p class="text-gray-600 text-sm">Review your last borrower</p>
                 </div>
-                <div class="flex-shrink-0">
-                    <img src="/images/headshot.png"
-                        alt="Profile"
-                        class="w-20 h-20 rounded-sm object-cover">
+
+                <div style="width:5rem; height:6rem">
+                    <img src="/images/headshot.png" alt="image" class="object-fit-cover w-full h-full rounded-sm">
                 </div>
+
             </div>
         </div>
 
         <!-- section 2 loan list -->
-        <div id="section2" class="max-w-6xl">
+        <div id="section2">
             <x-loan-list>
                 Loan List
             </x-loan-list>
@@ -40,7 +41,7 @@
 
         <!-- section3 loan package view -->
         <div id="section3">
-            <div class="max-w-7xl mx-auto px-6 mt-4">
+            <div style="width:79rem;" class=" mx-auto px-6 mt-6">
                 <!-- Header -->
                 <div class="text-center mb-8">
                     <p class="text-4xl font-bold text-gray-900 mb-4">Loan Packages Available</p>
@@ -48,14 +49,14 @@
                 </div>
 
                 <!-- Cards Grid -->
-                <div id="cards-container" class="grid grid-rows-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <div style="gap:32px;" id="cards-container" class=" grid grid-cols-1 md:grid-cols-3 mb-8">
                     <!-- Cards will be populated by JavaScript -->
                 </div>
 
                 <!-- Load More Button -->
                 <div class="flex justify-center">
                     <button id="load-more-btn"
-                        class="bg-green-600 hover:bg-green-800 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200">
+                        class="bg-green-600 hover:bg-green-800 text-white px-6 py-3 mb-6 rounded-lg font-medium transition-colors duration-200">
                         Load More
                     </button>
                 </div>
@@ -84,7 +85,7 @@
                 {
                     category: "Best for Mortgages",
                     type: "Home Loan",
-                    lender: "Rid the cool lender",
+                    lender: "Riri the cool lender",
                     amount: "Low Interest Rates",
                     bgColor: "bg-green-300"
                 },
@@ -128,14 +129,14 @@
                     type: "Wedding Loan",
                     lender: "Dream Wedding Finance",
                     amount: "Up to $75,000",
-                    bgColor: "bg-green-300"
+
                 },
                 {
                     category: "Home Improvement",
                     type: "Renovation Loan",
                     lender: "Home Upgrade Capital",
                     amount: "Quick Processing",
-                    bgColor: "bg-green-300"
+
                 }
             ];
 
@@ -145,12 +146,15 @@
 
             function createLoanCard(loan) {
                 return `
-            <div class="bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-200">
-                <div class="${loan.bgColor} h-48 relative flex items-center justify-center">
-                    <div class="absolute top-4 left-4">
-                        <span class="text-sm font-medium text-gray-800">${loan.category}</span>
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden hover:bg-gray-50 transition-shadow duration-200">
+                <div style="background-color:#4ade80" class="h-48 relative flex items-center justify-center">
+                    <div style="background-color: rgba(229,231,235,0.8);">
+                        <div style="position: absolute; top: 0; left: 10px;  ">
+                            <span class="text-sm font-medium text-gray-800 ">${loan.category}</span>
+                        </div>
                     </div>
-                    <div class="text-center">
+            
+                    <div style="width: 12rem; height: 18rem; display: flex; align-items: center; class="text-center flex items-center justify-center">
                         <h3 class="text-lg font-semibold text-gray-800">${loan.type}</h3>
                     </div>
                 </div>

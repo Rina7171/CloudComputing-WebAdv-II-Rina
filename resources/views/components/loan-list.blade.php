@@ -1,18 +1,13 @@
-<style>
-    .custom-bg {
-        background-color: #D9D9D9;
-    }
-</style>
-<div class="bg-white rounded-lg shadow-sm py-6 max-w-7xl justify-center items-center mx-auto border-2 border-gray-200  overflow-hidden">
+<div style="width:76rem;" class="py-6 bg-white rounded-lg shadow-sm   justify-center items-center mx-auto border-2 border-gray-200  overflow-hidden">
     <h2 class="px-8 text-xl font-semibold text-gray-900 mb-6">Loan List</h2>
 
     <!-- Table -->
-    <div class="max-w-7xl">
+    <div>
         <table class="w-full px-8">
             <thead>
-                <tr class="custom-bg text-left">
+                <tr style="background-color: #D9D9D9" class="custom-bg text-left">
                     <th class="text-left text-sm font-medium text-gray-600">No.</th>
-                    <th class="text-left text-sm font-medium text-gray-600">Amount</th>
+                    <th class="text-left text-sm font-medium t ext-gray-600">Amount</th>
                     <th class="text-left text-sm font-medium text-gray-600">Interest</th>
                     <th class="text-left text-sm font-medium text-gray-600">due date</th>
                     <th class="text-left text-sm font-medium text-gray-600">Status</th>

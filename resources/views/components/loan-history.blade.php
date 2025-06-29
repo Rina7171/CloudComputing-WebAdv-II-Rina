@@ -1,4 +1,4 @@
-<div class="bg-white rounded-lg shadow-sm py-6 max-w-7xl justify-center items-center mx-auto border-2 border-gray-200  overflow-hidden">
+<div style="width:76rem;" class="bg-white rounded-lg shadow-sm py-6 max-w-7xl justify-center items-center mx-auto border-2 border-gray-200  overflow-hidden">
     <h2 class="px-8 text-xl font-semibold text-gray-900 mb-6">Loan History</h2>
 
     <!-- Table -->
