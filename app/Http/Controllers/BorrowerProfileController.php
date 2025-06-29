@@ -8,6 +8,9 @@ use Illuminate\Support\Facades\Log;
 
 class BorrowerProfileController extends Controller
 {
+    public function index() {
+        return view('profile.index');
+    }
     public function create()
     {
         return view('pages.borrower-info-form');

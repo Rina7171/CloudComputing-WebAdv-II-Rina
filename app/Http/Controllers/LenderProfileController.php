@@ -10,6 +10,13 @@ use Illuminate\Validation\Rule;
 class LenderProfileController extends Controller
 {
     /**
+     * Display the lender profile.
+     */
+    public function index()
+    {
+        return view('profile.lender.index');
+    }
+    /**
      * Display the lender information form.
      */
     public function create()
@@ -117,4 +124,3 @@ class LenderProfileController extends Controller
     
     
 }
-
