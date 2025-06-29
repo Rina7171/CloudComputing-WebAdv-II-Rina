@@ -48,7 +48,7 @@ return [
         ],
         'borrower'=>[
             'driver'=>'session',
-            'provider'=>'borrower',
+            'provider'=>'borrowers',
         ],
     ],
 
@@ -76,11 +76,11 @@ return [
         ],
 
         //ah ng tell laravel where to look when someone tries to log in 
-        'lender'=>[
+        'lenders'=>[
             'driver'=>'eloquent',
             'model'=>App\Models\LenderProfile::class,
         ],
-        'borrower'=>[
+        'borrowers'=>[
             'driver'=>'eloquent',
             'model'=>App\Models\BorrowerProfile::class,
         ],

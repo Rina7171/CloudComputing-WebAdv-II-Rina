@@ -45,11 +45,18 @@ Route::post('/borrower-profile', [BorrowerProfileController::class, 'store'])->n
 //Route::get('/create-loanpackage',[LenderProfileController::class, 'createLoanPackage'])->name(.....);
 //Route::post.....
 
+//view all their own loan package 
+//Route::get('/lender/my-loans', [LenderProfileController::class, 'myLoanPackages'])->name('lender.my-loans');
+
+
+
 //dashboard redirect after sign up 
 Route::get('/borrower/dashboard', function () {
     return view('dashboard.borrower.index');
 })->name('dashboard.borrower')->middleware(['auth']);
 Route::get('/borrower/profile', [BorrowerProfileController::class, 'index'])->name('borrower.profile');
+
+Route::get('/borrower/profile', [BorrowerProfileController::class, 'index'])->name('borrower-profile.index');
 
 
 
@@ -57,7 +64,5 @@ Route::get('/lender/dashboard', function () {
     return view('dashboard.lender.index');
 })->name('dashboard.lender')->middleware(['auth']);
 Route::get('/lender/profile', [LenderProfileController::class, 'index'])->name('lender-profile.index');
-
-
 
 require __DIR__ . '/auth.php';

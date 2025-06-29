@@ -5,13 +5,10 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use App\Models\LenderProfile;
+use Illuminate\Validation\Rule;
 
 class LenderProfileController extends Controller
 {
-    public function index()
-    {
-        return view('dashboard.lender.profile');
-    }
     /**
      * Display the lender information form.
      */
@@ -36,6 +33,11 @@ class LenderProfileController extends Controller
         try {
             // Get the authenticated user
             $user = request()->user();
+            //corect guard for suthenthication 
+            //$user = auth()->guard('lender')->user();
+            //if (!$user) {
+            //return redirect()->route('login')->with('error', 'You must be logged in as a lender.');
+            //}
 
             if (!$user) {
                 return redirect()->back()->with('error', 'You must be logged in to complete this action.');
@@ -102,7 +104,11 @@ class LenderProfileController extends Controller
     {
         //get all the loan package for the current;y logged in lender 
         $lender = auth()->guard('lender')->user();
+        if (!$lender) {
+            return redirect()->route('login')->with('error', 'Unauthorized access.');
+        }
         $myLoans = $lender->loanPackages;
         return view('lender.my-loans', compact('myLoans'));
+        //this will retrieve all loan packages for currently logged-in lender
     }
 }
