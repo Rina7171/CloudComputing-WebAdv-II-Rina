@@ -95,7 +95,7 @@ class LenderProfileController extends Controller
         $lender->loanPackages()->create([
             'loan_name' => $request->loan_name,
             'amount' => $request->amount,
-            'interest_rate' => $rquesst->interest_rate,
+            'interest_rate' => $rquest->interest_rate,
             'duration' => $request->duration,
             'payment_frequency' => $request->payment_frequency,
             'loan_name' => $request->loan_name,
