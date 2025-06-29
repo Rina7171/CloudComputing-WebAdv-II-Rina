@@ -79,7 +79,7 @@
                         </thead>
                         <tbody class="divide-y divide-gray-200">
                             <!-- Loan row 1 - Ongoing -->
-                            <tr class="hover:bg-gray-50">
+                            <tr id="view-loan-details" class="hover:bg-gray-50">
                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">1</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">$5,000</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">5%</td>
@@ -96,7 +96,7 @@
                             </tr>
 
                             <!-- Loan row 2 - Completed -->
-                            <tr class="hover:bg-gray-50">
+                            <tr id="view-loan-details" class="hover:bg-gray-50">
                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">1</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">$5,000</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">5%</td>
@@ -110,7 +110,7 @@
                             </tr>
 
                             <!-- Loan row 3 - Completed -->
-                            <tr class="hover:bg-gray-50">
+                            <tr id="view-loan-details" class="hover:bg-gray-50">
                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">1</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">$5,000</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">5%</td>
@@ -136,5 +136,52 @@
         </div>
     </div>
 
+    <!-- Loan Details Lender Modal -->
+    @include('lender.loan-details-modal')
+
     <x-footer></x-footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('loan-details-modal');
+            const closeModalButton = document.getElementById('close-modal');
+            const viewDetailsButton = document.getElementById('view-loan-details');
+
+            // Open modal with loan details
+            viewDetailsButton.addEventListener('click', function() {
+                // Pre-fill with dummy data
+                document.getElementById('modal-loan-name').textContent = "Business Expansion Loan";
+                document.getElementById('modal-amount').textContent = "$250,000";
+                document.getElementById('modal-interest-rate').textContent = "5%";
+                document.getElementById('modal-duration').textContent = "36 months";
+
+                // Show modal
+                modal.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            });
+
+            // Close modal
+            closeModalButton.addEventListener('click', function() {
+                modal.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            });
+
+            // Close modal when clicking outside
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.classList.add('hidden');
+                    document.body.classList.remove('overflow-hidden');
+                }
+            });
+
+            // Close using Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    modal.classList.add('hidden');
+                    document.body.classList.remove('overflow-hidden');
+                }
+            });
+        });
+    </script>
 </x-dashboard>
