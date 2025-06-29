@@ -9,12 +9,19 @@ use Illuminate\Validation\Rule;
 
 class LenderProfileController extends Controller
 {
+
+    public function index()
+    {
+        // This method can be used to show a list of lender profiles if needed
+        // For now, it redirects to the lender profile creation form
+        return view('profile.lender.index');
+    }
     /**
      * Display the lender information form.
      */
     public function create()
     {
-        return view('pages.lender-info-form');
+        return view('dashboard.lender.profile');
     }
 
     /**
@@ -33,11 +40,6 @@ class LenderProfileController extends Controller
         try {
             // Get the authenticated user
             $user = request()->user();
-            //corect guard for suthenthication 
-            //$user = auth()->guard('lender')->user();
-            //if (!$user) {
-            //return redirect()->route('login')->with('error', 'You must be logged in as a lender.');
-            //}
 
             if (!$user) {
                 return redirect()->back()->with('error', 'You must be logged in to complete this action.');
@@ -96,9 +98,17 @@ class LenderProfileController extends Controller
             'interest_rate' => $rquesst->interest_rate,
             'duration' => $request->duration,
             'payment_frequency' => $request->payment_frequency,
+            'loan_name' => $request->loan_name,
+            'amount' => $request->amount,
+            'interest_rate' => $rquest->interest_rate,
+            'duration' => $request->duration,
+            'payment_frequency' => $request->payment_frequency,
         ]);
         return redirect()->route('lender.my-loans')->with('succes', 'Loan Package Created'); //pel redirect ng kir tv kleng lender's loan del puk kort ban drop loan klun eng 
+        return redirect()->route('lender.my-loans')->with('success', 'Loan Package Created'); //pel redirect ng kir tv kleng lender's loan del puk kort ban drop loan klun eng 
     }
+
+    //show all the loan package created by this lender
 
     public function myLoanPackages()
     {
