@@ -8,7 +8,7 @@
             <div style="width:32rem; height:12rem; gap:8rem; margin-right:150px" class="mr-6 bg-white rounded-lg border border-gray-200 shadow-sm flex flex-row justify-center items-center p-4">
 
                 <div>
-                    <h1 class="text-3xl font-semibold text-gray-900 mb-3">Your Active Loan</h1>
+                    <h1 class="text-4xl font-semibold text-gray-900 mb-3">Your Active Loan</h1>
                     <span class="text-gray-600 text-sm">Payment remaining</span>
                 </div>
 

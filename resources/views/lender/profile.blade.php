@@ -14,13 +14,16 @@
                 </div>
                 <div class="flex flex-col space-y-3">
                     <button
-                        class="px-6 py-2 bg-white bg-opacity-20 text-white rounded-lg border-2 border-white hover:bg-opacity-30 transition-all">
+                        class="px-6 py-2 hover:bg-white bg-opacity-10 hover:text-green-700 text-white rounded-lg border-2 border-white hover:bg-opacity-30 transition-all">
                         Home
                     </button>
-                    <button
-                        class="px-6 py-2 bg-white text-green-600 rounded-lg hover:bg-gray-50 transition-all font-medium">
-                        Edit Profile
-                    </button>
+                    <a href="{{ route('lender.edit-profile') }}">
+                        <button
+                            class="px-6 py-2 bg-white text-green-600 rounded-lg hover:bg-gray-50 transition-all font-medium">
+                            Edit Profile
+                        </button>
+                    </a>
+
                 </div>
             </div>
         </div>

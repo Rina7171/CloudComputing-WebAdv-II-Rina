@@ -39,6 +39,10 @@ Route::post('/lender-profile', [LenderProfileController::class, 'store'])->name(
 Route::get('/borrower-info-form', [BorrowerProfileController::class, 'create'])->name('borrower-profile.create');
 Route::post('/borrower-profile', [BorrowerProfileController::class, 'store'])->name('borrower-profile.store');
 
+//success page route
+Route::get('/success', function () {
+    return view('pages.success');
+})->name('pages.success');
 
 //dashboard redirect after sign up 
 Route::get('/borrower/dashboard', function () {
@@ -55,6 +59,10 @@ Route::get('/lender/dashboard', function () {
 Route::get('/borrower/profile', function () {
     return view('borrower.profile');
 })->name('borrower.profile')->middleware(['auth']);
+
+Route::get('/borrower/edit-profile', function () {
+    return view('borrower.edit-profile');
+})->name('borrower.edit-profile');
 
 
 Route::middleware(['auth'])->prefix('borrower')->name('borrower.')->group(function () {
@@ -84,6 +92,10 @@ Route::middleware(['auth'])->prefix('borrower')->name('borrower.')->group(functi
 Route::get('/lender/profile', function () {
     return view('lender.profile');
 })->name('lender.profile');
+
+Route::get('/lender/edit-profile', function () {
+    return view('lender.edit-profile');
+})->name('lender.edit-profile');
 
 // Rate borrower page
 Route::get('/lender/rate-borrower', function () {
