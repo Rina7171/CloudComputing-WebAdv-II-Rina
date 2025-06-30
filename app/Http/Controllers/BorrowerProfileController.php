@@ -10,7 +10,7 @@ class BorrowerProfileController extends Controller
 {
     public function index()
     {
-        return view('borrower.index');
+        return view('borrower.tracking');
     }
 
 

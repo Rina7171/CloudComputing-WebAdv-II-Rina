@@ -14,14 +14,14 @@ class LenderProfileController extends Controller
     {
         // This method can be used to show a list of lender profiles if needed
         // For now, it redirects to the lender profile creation form
-        return view('profile.lender.index');
+        return view('lender.profile');
     }
     /**
      * Display the lender information form.
      */
     public function create()
     {
-        return view('dashboard.lender.profile');
+        return view('lender.dashboard');
     }
 
     /**

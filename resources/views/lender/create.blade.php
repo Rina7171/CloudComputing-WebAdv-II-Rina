@@ -1,5 +1,5 @@
 <x-dashboard>
-    <x-navbar></x-navbar>
+    <x-nav-bar></x-nav-bar>
 
     <div class="container mx-auto px-4 py-8">
         <div class="max-w-7xl px-4 sm:px-6 lg:px-8 py-8 mx-auto">
@@ -79,5 +79,4 @@
         </div>
     </div>
 
-    <x-footer></x-footer>
 </x-dashboard>

@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="min-h-screen">
+<div class="min-h-screen ">
     <!-- Header -->
     <header class="bg-white shadow-sm">
-        <div class="max-w-4xl mx-auto px-8">
+        <div class="max-w-7xl mx-auto px-8">
             <div class="flex justify-between items-center py-4">
                 <div class="text-2xl font-bold text-green-600">DIVA</div>
                 <nav class="hidden md:flex space-x-8 items-center">
@@ -23,7 +23,7 @@
 
     <main>
         <!-- Hero Section -->
-        <section class="relative h-screen overflow-hidden">
+        <section class="relative h-screen overflow-hidden ">
             <!-- Background Image -->
             <div class="absolute inset-0">
                 <img src="https://images.ctfassets.net/j0p9a6ql0rn7/TgpUhEQyOb4469hYKcFhZ/6ce5fd6aa1fed4391458b9b5eb062f2d/V5_homepage_hero.png?w=1620&h=860&fit=fill&f=faces&fm=webp&q=65" alt="Hero Background" class="w-full h-full object-cover">
@@ -33,7 +33,7 @@
             <div class="absolute inset-0 bg-gradient-to-r from-green-600 via-green-600/50 to-transparent"></div>
 
             <!-- Content -->
-            <div class="relative z-10 max-w-4xl mx-auto px-8 h-full flex items-center">
+            <div class="relative z-10 ml-40 mx-auto h-full flex items-center">
                 <div class="max-w-2xl text-white">
                     <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
                         Real people,<br>
@@ -90,13 +90,13 @@
         </section>
 
         <!-- How It Works Section -->
-        <section class="bg-green-600 py-20 text-white overflow-hidden relative">
+        <section class="bg-green-700 py-10 text-white overflow-hidden relative">
             <div class="max-w-4xl mx-auto px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 min-h-[500px]"> <!-- Added min-height -->
-                    <div class="flex items-center justify-center lg:justify-end">
+                    <div class="flex items-center justify-center lg:justify-center ">
                         <img src="{{ asset('images/woman.png') }}"
                             alt="Woman with money"
-                            class=" w-full max-w-[600px] h-auto">
+                            style="max-width: 600px; max-height: 800px;">
                     </div>
                     <div class="flex flex-col justify-center"> <!-- Center the text content vertically -->
                         <h2 class="text-5xl font-bold mb-12">HOW IT WORKS</h2>
@@ -295,7 +295,7 @@
 
                             <button
                                 type="submit"
-                                class="w-full bg-green-600 text-white py-3 px-6 rounded-lg hover:bg-green-700 transition-colors duration-300 flex items-center justify-center">
+                                class="w-full bg-green-700 text-white py-3 px-6 rounded-lg hover:bg-green-700 transition-colors duration-300 flex items-center justify-center">
                                 <i class="fas fa-paper-plane mr-2"></i>
                                 Send Message
                             </button>

@@ -61,5 +61,5 @@
         </div>
     </div>
 
-    <x-footer></x-footer>
+
 </x-dashboard>

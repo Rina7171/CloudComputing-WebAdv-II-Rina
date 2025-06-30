@@ -66,16 +66,8 @@
                     </div>
                 </div>
 
-                <!-- Payment Progress Bar -->
-                <div class="mb-3">
-                    <div class="flex justify-between mb-2">
-                        <span class="text-sm font-medium text-gray-700">Payment Progress</span>
-                        <span class="text-sm font-medium text-gray-700">50%</span>
-                    </div>
-                    <div class="w-full bg-gray-200 rounded-full h-2.5">
-                        <div class="bg-green-500 h-2.5 rounded-full" style="width: 50%"></div>
-                    </div>
-                </div>
+
+
             </div>
 
             <!-- New section -->
@@ -119,9 +111,9 @@
                                     <span>On going</span>
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
-                                    <a href="{{ route('borrower.loans.show', 12345) }}"
+                                    <a
                                         class="px-4 py-1 border border-green-600 text-green-600 rounded-md hover:bg-green-600 hover:text-white transition-colors">
-                                        View Details
+                                        Mark as done
                                     </a>
                                 </td>
                             </tr>
@@ -167,5 +159,5 @@
         </div>
     </div>
 
-    <x-footer></x-footer>
+
 </x-dashboard>

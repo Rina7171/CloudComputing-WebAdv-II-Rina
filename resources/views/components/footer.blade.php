@@ -1,5 +1,5 @@
-<footer class="bg-green-600 text-white py-12">
-    <div class="max-w-4xl mx-auto px-8">
+<footer class="bg-green-700 text-white py-12">
+    <div class="max-w-7xl mx-auto px-8">
         <div class="flex flex-col md:flex-row justify-between items-center">
             <div class="mb-6 md:mb-0">
                 <h3 class="text-xl font-bold mb-2">FOLLOW</h3>

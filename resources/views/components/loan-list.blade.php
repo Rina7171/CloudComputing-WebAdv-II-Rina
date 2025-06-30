@@ -5,13 +5,13 @@
     <div>
         <table class="w-full px-8">
             <thead>
-                <tr style="background-color: #D9D9D9" class="custom-bg text-left">
-                    <th class="text-left text-sm font-medium text-gray-600">No.</th>
-                    <th class="text-left text-sm font-medium t ext-gray-600">Amount</th>
-                    <th class="text-left text-sm font-medium text-gray-600">Interest</th>
-                    <th class="text-left text-sm font-medium text-gray-600">due date</th>
-                    <th class="text-left text-sm font-medium text-gray-600">Status</th>
-                    <th class="text-left text-sm font-medium text-gray-600">Actions</th>
+                <tr style="background-color: #D9D9D9" class="custom-bg text-left py-3">
+                    <th class="text-center py-3  text-sm font-medium text-gray-600">No.</th>
+                    <th class="text-center text-sm font-medium t ext-gray-600">Amount</th>
+                    <th class="text-center text-sm font-medium text-gray-600">Interest</th>
+                    <th class="text-center text-sm font-medium text-gray-600">due date</th>
+                    <th class="text-center text-sm font-medium text-gray-600">Status</th>
+                    <th class="text-center text-sm font-medium text-gray-600">Actions</th>
                 </tr>
             </thead>
             <tbody id="loan-table-body" class="px-6">
@@ -118,7 +118,7 @@
 
     function createTableRow(loan) {
         return `
-                <tr class="text-center border-b border-gray-100 hover:bg-gray-50">
+                <tr class="text-center border-b border-gray-100 hover:bg-gray-100">
                     <td class="px-6 py-4 text-sm text-gray-900">${loan.no}</td>
                     <td class="px-6 py-4 text-sm font-medium text-gray-900">${loan.amount}</td>
                     <td class="px-6 py-4 text-sm text-gray-600">${loan.interest}</td>

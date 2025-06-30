@@ -1,6 +1,7 @@
 <x-auth-user>
+    <x-nav-bar></x-nav-bar>
     <!-- Hero Section -->
-    <div class="bg-green-600 text-white py-12">
+    <div class="bg-green-700 text-white py-12">
         <div class="max-w-7xl mx-auto px-6">
             <div class="flex items-center justify-between">
                 <div class="flex items-center space-x-6">

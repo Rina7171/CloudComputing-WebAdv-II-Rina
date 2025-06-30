@@ -5,13 +5,13 @@
     <div class="max-w-7xl">
         <table class="w-full px-8">
             <thead>
-                <tr class="custom-bg text-left">
-                    <th class="text-left text-sm font-medium text-gray-600">Loan ID</th>
-                    <th class="text-left text-sm font-medium text-gray-600">Loan Amount</th>
-                    <th class="text-left text-sm font-medium text-gray-600">Interest Rate</th>
-                    <th class="text-left text-sm font-medium text-gray-600">Payment Due</th>
-                    <th class="text-left text-sm font-medium text-gray-600">Current Status</th>
-                    <th class="text-left text-sm font-medium text-gray-600">Required Actions</th>
+                <tr class="custom-bg text-center">
+                    <th class="text-center py-3 text-sm font-medium text-gray-600">Loan ID</th>
+                    <th class="text-center text-sm font-medium text-gray-600">Loan Amount</th>
+                    <th class="text-center text-sm font-medium text-gray-600">Interest Rate</th>
+                    <th class="text-center text-sm font-medium text-gray-600">Payment Due</th>
+                    <th class="text-center text-sm font-medium text-gray-600">Current Status</th>
+                    <th class="text-center text-sm font-medium text-gray-600">Required Actions</th>
                 </tr>
             </thead>
             <tbody id="loan-table-body">
