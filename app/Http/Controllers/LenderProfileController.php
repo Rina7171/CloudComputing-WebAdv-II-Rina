@@ -21,7 +21,7 @@ class LenderProfileController extends Controller
      */
     public function create()
     {
-        return view('lender.dashboard');
+        return view('pages.lender-info-form'); // This view should contain the form for lender profile creation
     }
 
     /**

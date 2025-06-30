@@ -12,7 +12,7 @@
                     <a href="#about" class="text-gray-600 hover:text-green-600 py-2">About</a>
                     <a href="#contact" class="text-gray-600 hover:text-green-600 py-2">Contact</a>
                     @auth
-                    <a href="{{auth()->user()->role==="borrower" ? route('dashboard.borrower') : route('dashboard.lender')}}" class="nav-btn">My Dashboard</a>
+                    <a href="{{auth()->user()->role==="borrower" ? route('borrower.dashboard') : route('dashboard.lender')}}" class="nav-btn">My Dashboard</a>
                     @else
                     <a href="{{ route('login') }}" class="nav-btn">My Dashboard</a>
                     @endauth
@@ -41,7 +41,7 @@
                     </h1>
                     <p class="text-xl mb-8">Lend as little as $20 to create a more equitable world</p>
                     @auth
-                    <a href="{{auth()->user()->role==="borrower" ? route('dashboard.borrower') : route('dashboard.lender')}}" class="inline-block border-2 border-white rounded-lg text-white px-8 py-3 text-lg hover:bg-white hover:text-green-600 transition-colors duration-300">
+                    <a href="{{auth()->user()->role==="borrower" ? route('borrower.dashboard') : route('dashboard.lender')}}" class="inline-block border-2 border-white rounded-lg text-white px-8 py-3 text-lg hover:bg-white hover:text-green-600 transition-colors duration-300">
                         Get started today
                     </a>
                     @else
