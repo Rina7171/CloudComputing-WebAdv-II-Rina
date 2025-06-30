@@ -24,16 +24,11 @@ class User extends Authenticatable
     protected $fillable = [
         'firstname',
         'lastname',
-        'role',
+        'role', // borrower, lender, admin
         'email',
         'password',
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var array<int, string>
-     */
 
     // this piece tells our app to exclude psw and remembertoken when output user to the browswer
     protected $hidden = [
@@ -57,5 +52,14 @@ class User extends Authenticatable
     public function borrowerProfile()
     {
         return $this->hasOne(BorrowerProfile::class);
+    }
+
+    public function isBorrower()
+    {
+        return $this->role === 'borrower';
+    }
+    public function isLender()
+    {
+        return $this->role === 'lender';
     }
 }

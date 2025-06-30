@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\LoanRequest;
+use App\Models\Loan;
 
 class BorrowerProfile extends Model
 {
@@ -28,5 +30,15 @@ class BorrowerProfile extends Model
   public function user()
   {
     return $this->belongsTo(User::class);
+  }
+
+  public function loanRequests()
+  {
+    return $this->hasMany(LoanRequest::class);
+  }
+
+  public function loans()
+  {
+    return $this->hasMany(Loan::class);
   }
 }
