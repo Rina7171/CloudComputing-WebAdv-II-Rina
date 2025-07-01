@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\BorrowerProfile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 
 class BorrowerProfileController extends Controller
 {
@@ -13,26 +14,21 @@ class BorrowerProfileController extends Controller
         return view('borrower.tracking');
     }
 
-
     public function create()
     {
+        // If user is authicated, redirect to profile edition page
+        $user = auth()->user();
+
+        if ($user->borrowerProfile) {
+            return redirect()->route('borrower.edit-profile');
+        }
+
         return view('pages.borrower-info-form');
     }
 
     // store newly created borrower profile
     public function store(Request $request)
     {
-
-        Log::info('Borrower profile store request received', $request->all());
-
-        Log::info('Request all input:', $request->all());
-        Log::info('Request has files:', [
-            'id_document' => $request->hasFile('id_document'),
-            'bank_statement' => $request->hasFile('bank_statement'),
-            'profile_picture' => $request->hasFile('profile_picture'),
-        ]);
-
-
         $validated = $request->validate([
             'occupation' => 'required|string|max:255',
             'salary' => 'required|string|max:255',
@@ -88,5 +84,62 @@ class BorrowerProfileController extends Controller
             Log::error('Error creating borrower profile: ' . $e->getMessage());
             return redirect()->back()->withInput()->with('error', 'Something went wrong: ' . $e->getMessage());
         }
+    }
+
+    public function update(Request $request)
+    {
+        $request->validate([
+            'occupation' => 'required|string|max:255',
+            'salary_range' => 'required|string|max:255',
+            'phone_number' => 'required|string|max:20',
+            'address' => 'required|string|max:255',
+            'telegram' => 'required|string|max:255',
+            'id_card' => 'sometimes|image|max:2048',
+            'bank_statement' => 'sometimes|mimes:pdf,jpg,jpeg,png|max:2048',
+            'facebook' => 'required|string|max:255',
+            'profile_pic' => 'nullable|image|max:2048',
+        ]);
+
+        $user = auth()->user();
+        $profile = $user->borrowerProfile;
+
+        // Handle file uploads only if new files are provided
+        if ($request->hasFile('id_card')) {
+            // Delete old file if exists
+            if ($profile->id_card && Storage::disk('public')->exists($profile->id_card)) {
+                Storage::disk('public')->delete($profile->id_card);
+            }
+            $idCardPath = $request->file('id_card')->store('id_cards', 'public');
+            $profile->id_card = $idCardPath;
+        }
+
+        if ($request->hasFile('bank_statement')) {
+            // Delete old file if exists
+            if ($profile->bank_statement && Storage::disk('public')->exists($profile->bank_statement)) {
+                Storage::disk('public')->delete($profile->bank_statement);
+            }
+            $bankStatementPath = $request->file('bank_statement')->store('bank_statements', 'public');
+            $profile->bank_statement = $bankStatementPath;
+        }
+
+        if ($request->hasFile('profile_pic')) {
+            // Delete old file if exists
+            if ($profile->profile_pic && Storage::disk('public')->exists($profile->profile_pic)) {
+                Storage::disk('public')->delete($profile->profile_pic);
+            }
+            $profilePicPath = $request->file('profile_pic')->store('profiles', 'public');
+            $profile->profile_pic = $profilePicPath;
+        }
+
+        $profile->occupation = $request->occupation;
+        $profile->salary_range = $request->salary_range;
+        $profile->phone_number = $request->phone_number;
+        $profile->address = $request->address;
+        $profile->telegram = $request->telegram;
+        $profile->facebook = $request->facebook;
+        $profile->save();
+
+        return redirect()->route('borrower.dashboard')
+            ->with('success', 'Profile updated successfully.');
     }
 }
