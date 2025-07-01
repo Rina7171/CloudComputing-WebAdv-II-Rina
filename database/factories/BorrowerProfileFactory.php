@@ -17,6 +17,17 @@ class BorrowerProfileFactory extends Factory
      */
     public function definition(): array
     {
-        return [];
+        return [
+            'user_id' => User::factory()->borrower()->create()->id,
+            'occupation' => $this->faker->jobTitle(),
+            'salary_range' => $this->faker->randomElement(['$1k-$3k', '$3k-$5k', '$5k-$10k', 'Above $10k']),
+            'phone_number' => $this->faker->phoneNumber(),
+            'address' => $this->faker->address(),
+            'telegram' => $this->faker->userName(),
+            'id_card' => 'id_cards/default.jpg',
+            'bank_statement' => 'bank_statements/default.pdf',
+            'facebook' => $this->faker->url(),
+            'profile_pic' => null,
+        ];
     }
 }
