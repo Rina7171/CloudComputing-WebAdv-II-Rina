@@ -94,8 +94,7 @@
                                     </td>
                                     <td class="py-4 px-4 whitespace-nowrap">{{ $loan->lenderProfile->user->name }}</td>
                                     <td class="py-4 px-4 whitespace-nowrap">
-                                        <a href="{{ route('borrower.loans.show', $loan->id) }}"
-                                            class="text-green-600 hover:text-green-900">View Details</a>
+                                        <a href="#" class="text-green-600 hover:text-green-900">View Details</a>
                                     </td>
                                 </tr>
                                 @endforeach
@@ -105,7 +104,7 @@
                     @else
                     <div class="text-center py-4">
                         <p class="text-gray-600">You don't have any active loans.</p>
-                        <a href="{{ route('borrower.loan-requests.create') }}"
+                        <a href="#"
                             class="mt-4 inline-block px-6 py-2 bg-green-600 text-white font-medium rounded hover:bg-green-700">
                             Apply for a Loan
                         </a>
@@ -131,7 +130,7 @@
                     @foreach($loanPackages->take(3) as $package)
                     <div
                         class="bg-white rounded-lg shadow-sm overflow-hidden hover:bg-gray-50 transition-shadow duration-200">
-                        <a href="{{ route('borrower.loans.show', $package->id) }}">
+                        <a href="#">
                             <div style="background-color:#4ade80"
                                 class="h-48 relative flex items-center justify-center">
                                 <div
@@ -232,7 +231,7 @@
             function createLoanCard(loan) {
                 return `
                 <div class="bg-white rounded-lg shadow-sm overflow-hidden hover:bg-gray-50 transition-shadow duration-200">
-                <a href="{{ route('borrower.loans.show', 12345) }}">
+                <a href="#">
                  <div style="background-color:#4ade80" class="h-48 relative flex items-center justify-center">
                         
                             <div style="position: absolute; top: 0; left:0; padding:0 10px;  background-color: rgba(229,231,235,0.8); ">

@@ -3,6 +3,9 @@
 use App\Http\Controllers\LenderProfileController;
 use App\Http\Controllers\BorrowerProfileController;
 use App\Http\Controllers\BorrowerDashboardController;
+use App\Http\Controllers\BorrowerLoanTrackingController;
+use App\Http\Controllers\BorrowerLoanDetailController;
+use App\Http\Controllers\BorrowerLoanController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -20,11 +23,11 @@ Route::get('/', function () {
     return view('pages.home');
 });
 
-//lenderinfoform
+//lenderinfoform (during user creation)
 Route::get('/lender-info-form', [LenderProfileController::class, 'create'])->name('lender-profile.create');
 Route::post('/lender-profile', [LenderProfileController::class, 'store'])->name('lender-profile.store');
 
-//borrowerinfoform
+//borrowerinfoform (during user creation)
 Route::get('/borrower-info-form', [BorrowerProfileController::class, 'create'])->name('borrower-profile.create');
 Route::post('/borrower-profile', [BorrowerProfileController::class, 'store'])->name('borrower-profile.store');
 
@@ -33,45 +36,38 @@ Route::get('/success', function () {
     return view('pages.success');
 })->name('pages.success');
 
-// Borrower dashboard redirect after sign up 
-Route::get('/borrower/dashboard', [BorrowerDashboardController::class, 'index'])
-    ->name('borrower.dashboard')
-    ->middleware(['auth']);
-
-
 Route::get('/lender/dashboard', function () {
     return view('lender.dashboard');
 })->name('dashboard.lender')->middleware(['auth']);
 
 
-// Borrower pages
-Route::get('/borrower/profile', function () {
-    return view('borrower.profile');
-})->name('borrower.profile')->middleware(['auth']);
-
-Route::get('/borrower/edit-profile', function () {
-    return view('borrower.edit-profile');
-})->name('borrower.edit-profile');
-
+// Borrower pages ------------------------------------------------------------
 
 Route::middleware(['auth'])->prefix('borrower')->name('borrower.')->group(function () {
-    // Loan tracking for borrower user page
-    Route::get('/tracking', [BorrowerProfileController::class, 'index'])->name('loans-tracking');
-    // Loan detail page
-    Route::get('/loans/{id}', function ($id) {
-        // Later this will be replaced with controller logic to fetch the specific loan
-        return view('borrower.loan-detail', ['loan_id' => $id]);
-    })->name('loans.show');
+    // Dashboard
+    Route::get('/dashboard', [BorrowerDashboardController::class, 'index'])->name('dashboard');
 
-    // Active loans page
-    Route::get('/loans/active', function () {
-        return view('borrower.loans.active');
-    })->name('loans.active');
+    // Profile
+    Route::get('/profile', [BorrowerProfileController::class, 'show'])->name('profile');
+    Route::get('/profile/edit', [BorrowerProfileController::class, 'edit'])->name('edit-profile');
+    Route::put('/profile', [BorrowerProfileController::class, 'update'])->name('update-profile');
 
-    // Loan history page
-    Route::get('/loans/history', function () {
-        return view('borrower.loans.history');
-    })->name('loans.history');
+    // Loan Tracking
+    Route::get('/loans/track', [BorrowerLoanTrackingController::class, 'index'])->name('loans.track');
+    Route::post('/loans/{loanId}/payments/{paymentId}/make', [BorrowerLoanTrackingController::class, 'makePayment'])
+        ->name('loans.make-payment');
+
+    // Loan Details
+    // Route::get('/loans/{id}', [BorrowerLoanDetailController::class, 'showLoan'])->name('loans.show');
+    // Route::get('/loan-requests/{id}', [BorrowerLoanDetailController::class, 'showLoanRequest'])
+    //     ->name('loan-requests.show');
+    // Route::put('/loan-requests/{id}', [BorrowerLoanDetailController::class, 'updateLoanRequest'])
+    //     ->name('loan-requests.update');
+    // Route::delete('/loan-requests/{id}', [BorrowerLoanDetailController::class, 'deleteLoanRequest'])
+    //     ->name('loan-requests.destroy');
+
+    // // All Loans
+    // Route::get('/loans', [BorrowerLoanController::class, 'index'])->name('loans.index');
 });
 
 
