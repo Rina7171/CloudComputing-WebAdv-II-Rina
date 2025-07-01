@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "85309d4524da1baae35ac151622b248f",
+    "content-hash": "c313acc93028447e6f6c4d3ddde364b6",
     "packages": [
         {
             "name": "brick/math",
@@ -5787,6 +5787,66 @@
             "time": "2025-04-30T06:54:44+00:00"
         },
         {
+            "name": "joeyrush/better-dd",
+            "version": "1.4",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/joeyrush/better-dd.git",
+                "reference": "7a21f4f40660f07c88565f397eedffdc3b8b45d7"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/joeyrush/better-dd/zipball/7a21f4f40660f07c88565f397eedffdc3b8b45d7",
+                "reference": "7a21f4f40660f07c88565f397eedffdc3b8b45d7",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^7.0 || ^8.0",
+                "symfony/var-dumper": "*"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^7.5"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "JoeyRush\\BetterDD\\BetterDDServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "files": [
+                    "src/functions.php"
+                ],
+                "psr-4": {
+                    "JoeyRush\\BetterDD\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Joe Rushton",
+                    "email": "joe_rushton@hotmail.co.uk",
+                    "homepage": "https://joerushton.com",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Die and dump with line number and file path",
+            "homepage": "https://github.com/joeyrush/better-dd",
+            "keywords": [
+                "better-dd"
+            ],
+            "support": {
+                "issues": "https://github.com/joeyrush/better-dd/issues",
+                "source": "https://github.com/joeyrush/better-dd/tree/1.4"
+            },
+            "time": "2022-08-23T19:10:35+00:00"
+        },
+        {
             "name": "laravel/breeze",
             "version": "v1.29.1",
             "source": {
@@ -8185,12 +8245,12 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": [],
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
         "php": "^8.1"
     },
-    "platform-dev": {},
+    "platform-dev": [],
     "plugin-api-version": "2.6.0"
 }

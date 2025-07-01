@@ -59,6 +59,10 @@ class BorrowerDashboardController extends Controller
             return $loan->payments->where('status', 'pending')->take(1);
         })->sortBy('due_date')->take(3);
 
+        Log::info('Active Loans:', $activeLoans->toArray());
+        Log::info('Completed Loans:', $completedLoans->toArray());
+        Log::info('Pending Loan Requests:', $pendingLoanRequests->toArray());
+
         return view('borrower.dashboard', compact(
             'borrowerProfile',
             'activeLoans',
