@@ -3,17 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\BorrowerProfile;
+use App\Models\Loan;
+use App\Models\Review;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 
 class BorrowerProfileController extends Controller
 {
-    public function index()
-    {
-        return view('borrower.tracking');
-    }
-
     public function create()
     {
         // If user is authicated, redirect to profile edition page
@@ -24,6 +21,24 @@ class BorrowerProfileController extends Controller
         }
 
         return view('pages.borrower-info-form');
+    }
+
+    public function show()
+    {
+        $borrowerProfile = auth()->user()->borrowerProfile;
+
+        // Get all loans for this borrower
+        $loans = Loan::where('borrower_profile_id', $borrowerProfile->id)->get();
+
+        // TODO: Get reviews for this borrower
+
+        return view('borrower.profile', compact('borrowerProfile', 'loans'));
+    }
+
+    public function edit()
+    {
+        $borrowerProfile = auth()->user()->borrowerProfile;
+        return view('borrower.edit-profile', compact('borrowerProfile'));
     }
 
     // store newly created borrower profile

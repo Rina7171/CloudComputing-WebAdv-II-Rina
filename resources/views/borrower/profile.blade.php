@@ -5,27 +5,29 @@
         <div class="max-w-7xl mx-auto px-6">
             <div class="flex items-center justify-between">
                 <div class="flex items-center space-x-6">
+                    @if($borrowerProfile->profile_pic)
+                    <img src="{{ asset('storage/' . $borrowerProfile->profile_pic) }}" alt="{{ auth()->user()->name }}"
+                        class="w-20 h-20 rounded-full border-4 border-white">
+                    @else
                     <img src="https://plus.unsplash.com/premium_photo-1677545183884-421157b2da02?q=80&w=1172&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                        alt="Theara" class="w-20 h-20 rounded-full border-4 border-white">
+                        alt="{{ auth()->user()->name }}" class="w-20 h-20 rounded-full border-4 border-white">
+                    @endif
                     <div>
-                        <h1 class="text-3xl font-bold">Theara</h1>
-                        <p class="text-green-100 mt-1">A passionate singer and tech enthusiast</p>
+                        <h1 class="text-3xl font-bold">{{ auth()->user()->name }}</h1>
+                        <p class="text-green-100 mt-1">{{ $borrowerProfile->occupation }}</p>
                     </div>
                 </div>
                 <div class="flex flex-col space-y-3">
                     <button
-                        class="px-6 py-2  text-white rounded-lg border-2 border-white hover:bg-white bg-opacity-10 hover:text-green-700 ransition-all">
+                        class="px-6 py-2 text-white rounded-lg border-2 border-white hover:bg-white bg-opacity-10 hover:text-green-700 transition-all">
                         Home
                     </button>
                     <a href="{{ route('borrower.edit-profile') }}">
                         <button
-
                             class="px-6 py-2 bg-white text-green-600 rounded-lg hover:bg-gray-50 transition-all font-medium">
                             Edit Profile
-
                         </button>
                     </a>
-
                 </div>
             </div>
         </div>
@@ -45,19 +47,21 @@
                             <div class="flex-1 space-y-4">
                                 <div>
                                     <label class="block text-sm font-medium text-gray-500 mb-1">First Name</label>
-                                    <p class="text-gray-900">Theara</p>
+                                    <p class="text-gray-900">
+                                        {{ explode(' ', auth()->user()->name)[0] ?? auth()->user()->name }}
+                                    </p>
                                 </div>
                                 <div>
                                     <label class="block text-sm font-medium text-gray-500 mb-1">Last Name</label>
-                                    <p class="text-gray-900">Kim</p>
+                                    <p class="text-gray-900">{{ explode(' ', auth()->user()->name)[1] ?? '' }}</p>
                                 </div>
                                 <div>
                                     <label class="block text-sm font-medium text-gray-500 mb-1">Email</label>
-                                    <p class="text-gray-900">theara.kim@example.com</p>
+                                    <p class="text-gray-900">{{ auth()->user()->email }}</p>
                                 </div>
                                 <div>
                                     <label class="block text-sm font-medium text-gray-500 mb-1">ID Card</label>
-                                    <p class="text-gray-900">123456789</p>
+                                    <p class="text-gray-900">{{ $borrowerProfile->id_card }}</p>
                                 </div>
                             </div>
 
@@ -65,19 +69,19 @@
                             <div class="flex-1 space-y-4">
                                 <div>
                                     <label class="block text-sm font-medium text-gray-500 mb-1">Occupation</label>
-                                    <p class="text-gray-900">Software Engineer</p>
+                                    <p class="text-gray-900">{{ $borrowerProfile->occupation }}</p>
                                 </div>
                                 <div>
                                     <label class="block text-sm font-medium text-gray-500 mb-1">Salary range</label>
-                                    <p class="text-gray-900">$3,000 - $5,000</p>
+                                    <p class="text-gray-900">{{ $borrowerProfile->salary_range }}</p>
                                 </div>
                                 <div>
                                     <label class="block text-sm font-medium text-gray-500 mb-1">Address</label>
-                                    <p class="text-gray-900">Phnom Penh, Cambodia</p>
+                                    <p class="text-gray-900">{{ $borrowerProfile->address }}</p>
                                 </div>
                                 <div>
                                     <label class="block text-sm font-medium text-gray-500 mb-1">Contact</label>
-                                    <p class="text-gray-900">+855 12 345 678</p>
+                                    <p class="text-gray-900">{{ $borrowerProfile->phone_number }}</p>
                                 </div>
                             </div>
                         </div>
@@ -88,11 +92,11 @@
                             <div class="flex flex-col md:flex-row gap-4">
                                 <div class="flex-1">
                                     <label class="block text-sm font-medium text-gray-500 mb-1">Facebook</label>
-                                    <p class="text-gray-900">facebook.com/theara.kim</p>
+                                    <p class="text-gray-900">{{ $borrowerProfile->facebook }}</p>
                                 </div>
                                 <div class="flex-1">
                                     <label class="block text-sm font-medium text-gray-500 mb-1">Telegram</label>
-                                    <p class="text-gray-900">@theara_kim</p>
+                                    <p class="text-gray-900">{{ $borrowerProfile->telegram }}</p>
                                 </div>
                             </div>
                         </div>
@@ -107,12 +111,14 @@
 
                         <div class="flex gap-4">
                             <div class="flex-1 text-center">
-                                <div class="text-3xl font-bold text-gray-900 mb-2">5</div>
+                                <div class="text-3xl font-bold text-gray-900 mb-2">{{ $loans->count() }}</div>
                                 <div class="text-sm text-gray-500">Loan</div>
                             </div>
                             <div class="flex-1 text-center">
-                                <div class="text-3xl font-bold text-gray-900 mb-2">10</div>
-                                <div class="text-sm text-gray-500">Review</div>
+                                <div class="text-3xl font-bold text-gray-900 mb-2">{{ $loans->sum(function($loan) { 
+                                    return $loan->payments->where('status', 'pending')->count(); 
+                                }) }}</div>
+                                <div class="text-sm text-gray-500">Payment Pending</div>
                             </div>
                         </div>
                     </div>
@@ -133,8 +139,8 @@
                             <!-- Review 1 -->
                             <div class="bg-gray-200 rounded-lg p-4 py-8">
                                 <div class="flex items-center mb-3">
-                                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=40&h=40&fit=crop&crop=face"
-                                        alt="Alice" class="w-8 h-8 rounded-full mr-3">
+                                    <img src="https://avatar.iran.liara.run/public" alt="Alice"
+                                        class="w-8 h-8 rounded-full mr-3">
                                     <div class="flex-1">
                                         <div class="text-sm font-semibold text-gray-900">Alice</div>
                                         <div class="flex items-center mt-1">
@@ -167,8 +173,8 @@
                             <!-- Review 2 -->
                             <div class="bg-gray-200 rounded-lg p-8">
                                 <div class="flex items-center mb-3">
-                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&crop=face"
-                                        alt="Bob" class="w-8 h-8 rounded-full mr-3">
+                                    <img src="https://avatar.iran.liara.run/public" alt="Bob"
+                                        class="w-8 h-8 rounded-full mr-3">
                                     <div class="flex-1">
                                         <div class="text-sm font-semibold text-gray-900">Bob</div>
                                         <div class="flex items-center mt-1">
@@ -287,5 +293,4 @@
             </div>
         </div>
     </div>
-
 </x-auth-user>
