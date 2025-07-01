@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\LenderProfileController;
 use App\Http\Controllers\BorrowerProfileController;
+use App\Http\Controllers\BorrowerDashboardController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -19,18 +20,6 @@ Route::get('/', function () {
     return view('pages.home');
 });
 
-
-Route::middleware('auth')->group(function () {
-
-    // Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    //  Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    //  Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-
-    // Lender Profile Routes uncomment after edit everything bcuz u need auth to access this
-    //  Route::get('/lender-info-form', [LenderProfileController::class, 'create'])->name('lender-profile.create');
-    //   Route::post('/lender-profile', [LenderProfileController::class, 'store'])->name('lender-profile.store');
-});
-
 //lenderinfoform
 Route::get('/lender-info-form', [LenderProfileController::class, 'create'])->name('lender-profile.create');
 Route::post('/lender-profile', [LenderProfileController::class, 'store'])->name('lender-profile.store');
@@ -44,10 +33,10 @@ Route::get('/success', function () {
     return view('pages.success');
 })->name('pages.success');
 
-//dashboard redirect after sign up 
-Route::get('/borrower/dashboard', function () {
-    return view('borrower.dashboard');
-})->name('borrower.dashboard')->middleware(['auth']);
+// Borrower dashboard redirect after sign up 
+Route::get('/borrower/dashboard', [BorrowerDashboardController::class, 'index'])
+    ->name('borrower.dashboard')
+    ->middleware(['auth']);
 
 
 Route::get('/lender/dashboard', function () {
