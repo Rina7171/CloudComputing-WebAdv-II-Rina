@@ -11,6 +11,7 @@ use App\Models\LenderProfile;
 use App\Models\LoanRequest;
 use App\Models\Loan;
 use App\Models\LoanPayment;
+use App\Models\LoanPackage;
 use Faker\Factory as Faker;
 
 class DatabaseSeeder extends Seeder
@@ -154,6 +155,7 @@ class DatabaseSeeder extends Seeder
         $this->createRandomBorrowers();
         $this->createRandomLenders();
         $this->createRandomLoans();
+        $this->createLoanPackages();
     }
 
 
@@ -278,6 +280,35 @@ class DatabaseSeeder extends Seeder
                 'payment_date' => $paymentDate,
                 'status' => $status,
             ]);
+        }
+    }
+
+    private function createLoanPackages()
+    {
+        $lenderProfiles = LenderProfile::all();
+
+        foreach ($lenderProfiles as $lenderProfile) {
+            $numPackages = rand(1, 3); // Each lender creates 1-3 packages
+
+            for ($i = 0; $i < $numPackages; $i++) {
+                LoanPackage::create([
+                    'lender_id' => $lenderProfile->id,
+                    'amount' => fake()->randomFloat(2, 1000, 100000),
+                    'interest_rate' => fake()->randomFloat(2, 3, 15),
+                    'duration' => fake()->randomElement([6, 12, 24, 36, 48]),
+                    'name' => fake()->randomElement([
+                        'Personal Loan',
+                        'Home Loan',
+                        'Auto Loan',
+                        'Business Expansion',
+                        'Education Loan',
+                        'Wedding Expenses',
+                        'Medical Expenses',
+                        'Debt Consolidation'
+                    ]),
+                    'description' => fake()->paragraph(),
+                ]);
+            }
         }
     }
 }

@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('loan_request_id')->nullable()->constrained()->nullOnDelete();
             $table->foreignId('borrower_profile_id')->constrained()->onDelete('cascade');
             $table->foreignId('lender_profile_id')->constrained()->onDelete('cascade');
+            $table->foreignId('loanpackage_id')->nullable()->constrained('loan_packages')->nullOnDelete();
             $table->string('loan_name');
             $table->decimal('amount', 15, 2);
             $table->decimal('interest_rate', 5, 2);

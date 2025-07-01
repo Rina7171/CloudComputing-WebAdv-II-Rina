@@ -33,6 +33,11 @@ class Loan extends Model
         return $this->belongsTo(LenderProfile::class);
     }
 
+    public function loanPackage()
+    {
+        return $this->belongsTo(LoanPackage::class);
+    }
+
     public function payments()
     {
         return $this->hasMany(LoanPayment::class);
