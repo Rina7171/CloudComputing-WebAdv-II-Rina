@@ -1,6 +1,3 @@
-<!-- <?php
-        // ddl(auth()->user())
-        ?> -->
 <x-auth-user>
     <x-navbar></x-navbar>
     <!-- Hero Section -->

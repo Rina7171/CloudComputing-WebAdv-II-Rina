@@ -27,6 +27,8 @@ class BorrowerProfileController extends Controller
     {
         $borrowerProfile = auth()->user()->borrowerProfile;
 
+        Log::info("Borrower profile: " . $borrowerProfile);
+
         // Get all loans for this borrower
         $loans = Loan::where('borrower_profile_id', $borrowerProfile->id)->get();
 

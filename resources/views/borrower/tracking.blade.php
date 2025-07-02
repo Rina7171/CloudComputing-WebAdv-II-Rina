@@ -25,8 +25,8 @@
                         <div class="flex-shrink-0">
                             @if($borrowerProfile->profile_pic)
                             <img src="{{ asset('storage/' . $borrowerProfile->profile_pic) }}"
-                                onError="this.src='https://scontent.fpnh12-1.fna.fbcdn.net/v/t39.30808-1/486609156_1698468877733753_8366379834149765621_n.jpg?stp=dst-jpg_s480x480_tt6&_nc_cat=102&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeFfVOZdutetDKeyZ0Qg_SXj3lit5DFvJnreWK3kMW8met388G9-4eZujfhsDZpVrJWZlzYcY-1_-EqXxfXBLTFs&_nc_ohc=ppdsMkes-EoQ7kNvwH4-0F5&_nc_oc=AdmOdWQODYx23UudchL-zfl2NVHjv7wj3LYF85xqyzfwX1nRmPsJ7ag4ouuucRkRhVw&_nc_zt=24&_nc_ht=scontent.fpnh12-1.fna&_nc_gid=diDT2XX-ASnqrFku0c3b2w&oh=00_AfNsR6eNKf6dVDj3txnqtsX0uXPGApkW34pWx0-xq8_h_w&oe=6862EA37'"
-                                alt="Profile" class="w-20 h-20 rounded-lg object-cover">
+                                onError="this.src='https://avatar.iran.liara.run/public'" alt="Profile"
+                                class="w-20 h-20 rounded-lg object-cover">
                             @endif
                         </div>
                     </div>
