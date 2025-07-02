@@ -56,18 +56,6 @@ Route::middleware(['auth'])->prefix('borrower')->name('borrower.')->group(functi
     Route::get('/loans/track', [BorrowerLoanTrackingController::class, 'index'])->name('loans.track');
     Route::post('/loans/{loanId}/payments/{paymentId}/make', [BorrowerLoanTrackingController::class, 'makePayment'])
         ->name('loans.make-payment');
-
-    // Loan Details
-    // Route::get('/loans/{id}', [BorrowerLoanDetailController::class, 'showLoan'])->name('loans.show');
-    // Route::get('/loan-requests/{id}', [BorrowerLoanDetailController::class, 'showLoanRequest'])
-    //     ->name('loan-requests.show');
-    // Route::put('/loan-requests/{id}', [BorrowerLoanDetailController::class, 'updateLoanRequest'])
-    //     ->name('loan-requests.update');
-    // Route::delete('/loan-requests/{id}', [BorrowerLoanDetailController::class, 'deleteLoanRequest'])
-    //     ->name('loan-requests.destroy');
-
-    // // All Loans
-    // Route::get('/loans', [BorrowerLoanController::class, 'index'])->name('loans.index');
 });
 
 

@@ -1,3 +1,6 @@
+<!-- <?php
+        // ddl(auth()->user())
+        ?> -->
 <x-auth-user>
     <x-navbar></x-navbar>
     <!-- Hero Section -->
@@ -7,13 +10,15 @@
                 <div class="flex items-center space-x-6">
                     @if($borrowerProfile->profile_pic)
                     <img src="{{ asset('storage/' . $borrowerProfile->profile_pic) }}" alt="{{ auth()->user()->name }}"
-                        class="w-20 h-20 rounded-full border-4 border-white">
+                        class="w-20 h-20 rounded-full border-4 border-white"
+                        onError="this.src='https://avatar.iran.liara.run/public'">
                     @else
-                    <img src="https://plus.unsplash.com/premium_photo-1677545183884-421157b2da02?q=80&w=1172&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                        alt="{{ auth()->user()->name }}" class="w-20 h-20 rounded-full border-4 border-white">
+                    <img src="" alt="{{ auth()->user()->firstname }}"
+                        class="w-20 h-20 rounded-full border-4 border-white">
                     @endif
                     <div>
-                        <h1 class="text-3xl font-bold">{{ auth()->user()->name }}</h1>
+                        <h1 class="text-3xl font-bold">{{ auth()->user()->firstname }} {{ auth()->user()->lastname }}
+                        </h1>
                         <p class="text-green-100 mt-1">{{ $borrowerProfile->occupation }}</p>
                     </div>
                 </div>
@@ -48,12 +53,13 @@
                                 <div>
                                     <label class="block text-sm font-medium text-gray-500 mb-1">First Name</label>
                                     <p class="text-gray-900">
-                                        {{ explode(' ', auth()->user()->name)[0] ?? auth()->user()->name }}
+                                        {{ explode(' ', auth()->user()->firstname)[0] ?? 'User' }}
                                     </p>
                                 </div>
                                 <div>
                                     <label class="block text-sm font-medium text-gray-500 mb-1">Last Name</label>
-                                    <p class="text-gray-900">{{ explode(' ', auth()->user()->name)[1] ?? '' }}</p>
+                                    <p class="text-gray-900">{{ auth()->user()->lastname }}</p>
+
                                 </div>
                                 <div>
                                     <label class="block text-sm font-medium text-gray-500 mb-1">Email</label>
@@ -140,6 +146,7 @@
                             <div class="bg-gray-200 rounded-lg p-4 py-8">
                                 <div class="flex items-center mb-3">
                                     <img src="https://avatar.iran.liara.run/public" alt="Alice"
+                                        onError="this.src='https://avatar.iran.liara.run/public'"
                                         class="w-8 h-8 rounded-full mr-3">
                                     <div class="flex-1">
                                         <div class="text-sm font-semibold text-gray-900">Alice</div>
