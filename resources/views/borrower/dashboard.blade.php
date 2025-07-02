@@ -38,11 +38,11 @@
 
                 <div style="width:7rem; height:7rem">
                     @if($borrowerProfile->profile_pic)
-                    <img src="{{ asset('storage/' . $borrowerProfile->profile_pic) }}"
-                        onError="this.src='https://scontent.fpnh12-1.fna.fbcdn.net/v/t39.30808-1/486609156_1698468877733753_8366379834149765621_n.jpg?stp=dst-jpg_s480x480_tt6&_nc_cat=102&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeFfVOZdutetDKeyZ0Qg_SXj3lit5DFvJnreWK3kMW8met388G9-4eZujfhsDZpVrJWZlzYcY-1_-EqXxfXBLTFs&_nc_ohc=L-krkeKFlgwQ7kNvwFt6eh4&_nc_oc=AdmWZG5m9YGQ6Ugsxy8Bj8_Zk8OzEsTUWt9FPsmw_b2CjfGYjedWU8pQywTWywpONXs&_nc_zt=24&_nc_ht=scontent.fpnh12-1.fna&_nc_gid=1U98QkSoP2h6cLjx_-0DTw&oh=00_AfN80k6zjarC23eH2Df-IS4O4OE2FllJwIaUSIEJok-aMg&oe=686981B7'"
-                        alt="Profile" class="object-cover w-full h-full rounded-sm">
-                    @else
                     <img src="/images/headshot.png" alt="Default Profile"
+                        class="object-fit-cover w-full h-full rounded-sm">
+
+                    @else
+                    <img src="https://avatar.iran.liara.run/public" alt="Default Profile"
                         class="object-fit-cover w-full h-full rounded-sm">
                     @endif
                 </div>
@@ -51,8 +51,8 @@
 
         <!-- section 2 loan list -->
         <div id="section2">
-            <x-loan-list>
-                <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <x-loan-list :loans="$activeLoans" title="Your Active Loans" />
+            <!-- <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
                     <h2 class="text-2xl font-bold text-gray-900 mb-6">Your Active Loans</h2>
 
                     @if($activeLoans->count() > 0)
@@ -82,7 +82,7 @@
                             </thead>
                             <tbody class="divide-y divide-gray-200">
                                 @foreach($activeLoans as $loan)
-                                <tr class="hover:bg-gray-50">
+                                <tr class="hover:bg-gray-50" onclick="showLoanDetails('{{ $loan->id }}')">
                                     <td class="py-4 px-4 whitespace-nowrap">{{ $loan->loan_name }}</td>
                                     <td class="py-4 px-4 whitespace-nowrap">${{ number_format($loan->amount, 2) }}</td>
                                     <td class="py-4 px-4 whitespace-nowrap">{{ $loan->interest_rate }}%</td>
@@ -110,8 +110,8 @@
                         </a>
                     </div>
                     @endif
-                </div>
-            </x-loan-list>
+                </div> -->
+
         </div>
 
         <!-- section3 loan package view -->
@@ -228,8 +228,8 @@
         </div>
 
         <script>
-            function createLoanCard(loan) {
-                return `
+        function createLoanCard(loan) {
+            return `
                 <div class="bg-white rounded-lg shadow-sm overflow-hidden hover:bg-gray-50 transition-shadow duration-200">
                 <a href="#">
                  <div style="background-color:#4ade80" class="h-48 relative flex items-center justify-center">
@@ -250,48 +250,54 @@
                 </a>  
                 </div>
             `;
+        }
+
+        function showLoanDetails(loanId) {
+            console.log("Being called", loanId);
+
+            window.location.href = `/borrower/loans/${loanId}`;
+        }
+
+        function loadMoreCards() {
+            const container = document.getElementById('cards-container');
+            const loadMoreBtn = document.getElementById('load-more-btn');
+
+            // Only load static data if container is empty
+            if (container.children.length > 0) {
+                return;
             }
 
-            function loadMoreCards() {
-                const container = document.getElementById('cards-container');
-                const loadMoreBtn = document.getElementById('load-more-btn');
+            // Get next batch of items
+            const nextItems = allLoanPackages.slice(loanPackagesShown, loanPackagesShown + packagesPerLoad);
 
-                // Only load static data if container is empty
-                if (container.children.length > 0) {
-                    return;
-                }
-
-                // Get next batch of items
-                const nextItems = allLoanPackages.slice(loanPackagesShown, loanPackagesShown + packagesPerLoad);
-
-                // Add new cards to the container
-                nextItems.forEach(loan => {
-                    container.innerHTML += createLoanCard(loan);
-                });
-
-                loanPackagesShown += nextItems.length;
-
-                // Hide button if all items are shown
-                if (loanPackagesShown >= allLoanPackages.length) {
-                    loadMoreBtn.style.display = 'none';
-                }
-            }
-
-            // Initialize when DOM is loaded
-            document.addEventListener('DOMContentLoaded', function() {
-                const container = document.getElementById('cards-container');
-
-                // Only load static data if no dynamic data
-                if (container && container.children.length === 0) {
-                    loadMoreCards();
-                }
-
-                // Add click event to load more button
-                const loadMoreBtn = document.getElementById('load-more-btn');
-                if (loadMoreBtn) {
-                    loadMoreBtn.addEventListener('click', loadMoreCards);
-                }
+            // Add new cards to the container
+            nextItems.forEach(loan => {
+                container.innerHTML += createLoanCard(loan);
             });
+
+            loanPackagesShown += nextItems.length;
+
+            // Hide button if all items are shown
+            if (loanPackagesShown >= allLoanPackages.length) {
+                loadMoreBtn.style.display = 'none';
+            }
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.getElementById('cards-container');
+
+            // Only load static data if no dynamic data
+            if (container && container.children.length === 0) {
+                loadMoreCards();
+            }
+
+            // Add click event to load more button
+            const loadMoreBtn = document.getElementById('load-more-btn');
+            if (loadMoreBtn) {
+                loadMoreBtn.addEventListener('click', loadMoreCards);
+            }
+        });
         </script>
     </div>
 </x-dashboard>

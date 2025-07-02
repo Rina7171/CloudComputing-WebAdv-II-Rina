@@ -54,6 +54,7 @@ Route::middleware(['auth'])->prefix('borrower')->name('borrower.')->group(functi
 
     // Loan Tracking
     Route::get('/loans/track', [BorrowerLoanTrackingController::class, 'index'])->name('loans.track');
+    Route::get('/loans/{loanId}', [BorrowerLoanTrackingController::class, 'show'])->name('loans.show');
     Route::post('/loans/{loanId}/payments/{paymentId}/make', [BorrowerLoanTrackingController::class, 'makePayment'])
         ->name('loans.make-payment');
 });

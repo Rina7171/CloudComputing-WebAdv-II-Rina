@@ -28,16 +28,16 @@ class BorrowerLoanTrackingController extends Controller
         return view('borrower.tracking', compact('borrowerProfile', 'loans'));
     }
 
-    // public function show($id)
-    // {
-    //     $borrowerProfile = auth()->user()->borrowerProfile;
-    //     $loan = Loan::where('id', $id)
-    //         ->where('borrower_profile_id', $borrowerProfile->id)
-    //         ->with(['payments', 'lenderProfile.user'])
-    //         ->firstOrFail();
+    public function show($id)
+    {
+        $borrowerProfile = auth()->user()->borrowerProfile;
+        $loan = Loan::where('id', $id)
+            ->where('borrower_profile_id', $borrowerProfile->id)
+            ->with(['payments', 'lenderProfile.user'])
+            ->firstOrFail();
 
-    //     return view('borrower.loan-detail', compact('borrowerProfile', 'loan'));
-    // }
+        return view('borrower.loan-detail', compact('borrowerProfile', 'loan'));
+    }
 
     public function makePayment(Request $request, $loanId, $paymentId)
     {
