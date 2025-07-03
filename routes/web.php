@@ -10,12 +10,9 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Web Routes
+| Public Routes
 |--------------------------------------------------------------------------
 |
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
 |
 */
 
@@ -36,10 +33,15 @@ Route::get('/success', function () {
     return view('pages.success');
 })->name('pages.success');
 
-Route::get('/lender/dashboard', function () {
-    return view('lender.dashboard');
-})->name('dashboard.lender')->middleware(['auth']);
 
+
+
+/*
+|-----------------------------------------------------------------------------
+| Authenticated Routes:
+|-----------------------------------------------------------------------------                                                                      
+|
+*/
 
 // Borrower pages ------------------------------------------------------------
 
@@ -60,34 +62,38 @@ Route::middleware(['auth'])->prefix('borrower')->name('borrower.')->group(functi
 });
 
 
-// Lender pages
+// Lender pages ---------------------------------------------------------------
 
-// Lender Profile
-Route::get('/lender/profile', function () {
-    return view('lender.profile');
-})->name('lender.profile');
+Route::middleware(['auth'])->prefix('lender')->group(function () {
+    // Dashboard
+    Route::get('/dashboard', function () {
+        return view('lender.dashboard');
+    })->name('dashboard.lender');
 
-Route::get('/lender/edit-profile', function () {
-    return view('lender.edit-profile');
-})->name('lender.edit-profile');
+    // Profile
+    Route::get('/profile', function () {
+        return view('lender.profile');
+    })->name('lender.profile');
 
-// Rate borrower page
-Route::get('/lender/rate-borrower', function () {
-    return view('lender.rate-borrower');
-})->name('rate-borrower');
+    Route::get('/edit-profile', function () {
+        return view('lender.edit-profile');
+    })->name('lender.edit-profile');
 
-Route::middleware(['auth'])->prefix('lender')->name('lender.')->group(function () {
-    // Payment tracking page
+    // Rate borrower
+    Route::get('/rate-borrower', function () {
+        return view('lender.rate-borrower');
+    })->name('lender.rate-borrower');
+
+    // Payment tracking
     Route::get('/payment-tracking', function () {
         return view('lender.payment-tracking');
-    })->name('payment-tracking');
+    })->name('lender.payment-tracking');
 
     // Create loan package page
     Route::get('/create-loan-package', function () {
         return view('lender.create');
-    })->name('create-loan-package');
+    })->name('lender.create-loan-package');
 });
-
 
 
 require __DIR__ . '/auth.php';
