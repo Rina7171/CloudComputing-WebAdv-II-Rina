@@ -28,4 +28,9 @@ class LenderProfile extends Model
     {
         return $this->hasMany(Loan::class);
     }
+
+    public function loanPackages()
+    {
+        return $this->hasMany(LoanPackage::class);
+    }
 }

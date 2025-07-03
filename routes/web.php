@@ -4,8 +4,7 @@ use App\Http\Controllers\LenderProfileController;
 use App\Http\Controllers\BorrowerProfileController;
 use App\Http\Controllers\BorrowerDashboardController;
 use App\Http\Controllers\BorrowerLoanTrackingController;
-use App\Http\Controllers\BorrowerLoanDetailController;
-use App\Http\Controllers\BorrowerLoanController;
+use App\Http\Controllers\LenderDashboardController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -66,9 +65,7 @@ Route::middleware(['auth'])->prefix('borrower')->name('borrower.')->group(functi
 
 Route::middleware(['auth'])->prefix('lender')->group(function () {
     // Dashboard
-    Route::get('/dashboard', function () {
-        return view('lender.dashboard');
-    })->name('dashboard.lender');
+    Route::get('/dashboard', [LenderDashboardController::class, 'index'])->name('lender.dashboard');
 
     // Profile
     Route::get('/profile', function () {
