@@ -79,6 +79,7 @@
                                 <th class="text-center text-sm font-bold text-gray-600">Amount</th>
                                 <th class="text-center text-sm font-bold text-gray-600">Interest</th>
                                 <th class="text-center text-sm font-bold text-gray-600">Duration</th>
+                                <th class="text-center text-sm font-bold text-gray-600">Status</th>
                                 <th class="text-center text-sm font-bold text-gray-600">Actions</th>
                             </tr>
                         </thead>
@@ -95,6 +96,15 @@
                                 <td class="px-6 py-4 text-md text-gray-600">{{ $loanPackage->interest_rate }}%</td>
                                 <td class="px-6 py-4 text-md text-gray-600">
                                     {{ $loanPackage->duration }}
+                                </td>
+                                <td class="px-6 py-4 text-md text-gray-600">
+                                    @if($loanPackage->status == 'available')
+                                    <span
+                                        class="text-green-600 px-2 py-1 rounded-md bg-green-100 border-2 border-green-600">Available</span>
+                                    @elseif($loanPackage->status == 'active')
+                                    <span
+                                        class="text-yellow-600 px-2 py-1 rounded-md bg-yellow-100 border-2 border-yellow-600">Active</span>
+                                    @endif
                                 </td>
                                 <td class="px-4 py-4 text-md text-gray-600">
                                     <a href="{{ route('lender.loan-packages.show', $loanPackage->id) }}"
