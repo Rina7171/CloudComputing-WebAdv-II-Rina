@@ -65,9 +65,60 @@
 
         <!-- section 2 loan list -->
         <div id="section2" class="mb-10">
-            <x-loan-list>
-                Loan List
-            </x-loan-list>
+            <div style="width:76rem;"
+                class="py-6 bg-white rounded-lg shadow-sm   justify-center items-center mx-auto border-2 border-gray-200  overflow-hidden">
+                <h2 class="px-8 text-xl font-semibold text-gray-900 mb-6">Loan List</h2>
+
+                <!-- Table -->
+                <div>
+                    <table class="w-full px-16">
+                        <thead>
+                            <tr style="background-color: #D9D9D9" class="custom-bg text-left py-3">
+                                <th class="text-center py-3  text-sm font-bold text-gray-600">No.</th>
+                                <th class="text-center text-sm font-bold text-gray-600">Amount</th>
+                                <th class="text-center text-sm font-bold text-gray-600">Interest</th>
+                                <th class="text-center text-sm font-bold text-gray-600">Duration</th>
+                                <th class="text-center text-sm font-bold text-gray-600">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="px-12">
+                            @if(isset($activeLoanPackages) && $activeLoanPackages->count() > 0)
+                            @foreach($activeLoanPackages as $index => $loanPackage)
+                            <tr class="text-center border-b border-gray-100 hover:bg-gray-100 cursor-pointer" href="#">
+                                <td class=" px-6 py-4 text-md text-gray-900">{{ $index + 1 }}</td>
+                                <td class="px-6 py-4 text-md font-medium text-gray-900">
+                                    ${{ number_format($loanPackage->amount, 2) }}</td>
+                                <td class="px-6 py-4 text-md text-gray-600">{{ $loanPackage->interest_rate }}%</td>
+                                <td class="px-6 py-4 text-md text-gray-600">
+                                    {{ $loanPackage->duration }}
+                                </td>
+                                <td class="px-4 py-4 text-md text-gray-600">
+                                    <a href="{{ route('lender.loan-packages.show', $loanPackage->id) }}"
+                                        class="text-green-600 hover:text-green-900 font-bold">
+                                        View Loan
+                                    </a>
+                                </td>
+                            </tr>
+                            @endforeach
+                            @else
+                            <tr>
+                                <td colspan="6" class="px-6 py-4 text-center text-gray-500">No loans found</td>
+                            </tr>
+                            @endif
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- View More Button -->
+                @if(isset($showViewMore) && $showViewMore)
+                <div class="flex justify-center mt-6">
+                    <a href="{{ route('borrower.loans.index') }}"
+                        class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200">
+                        View more
+                    </a>
+                </div>
+                @endif
+            </div>
         </div>
 
 

@@ -72,6 +72,10 @@ Route::middleware(['auth'])->prefix('lender')->group(function () {
     Route::post('/loan-packages', [LenderLoanPackageController::class, 'store'])
         ->name('lender.loan-packages.store');
 
+    // Show loan package
+    Route::get('/loan-packages/{loanPackageId}', [LenderLoanPackageController::class, 'show'])
+        ->name('lender.loan-packages.show');
+
     // Profile
     Route::get('/profile', function () {
         return view('lender.profile');
