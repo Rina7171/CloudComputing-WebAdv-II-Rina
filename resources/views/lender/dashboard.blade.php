@@ -75,6 +75,7 @@
                         <thead>
                             <tr style="background-color: #D9D9D9" class="custom-bg text-left py-3">
                                 <th class="text-center py-3  text-sm font-bold text-gray-600">No.</th>
+                                <th class="text-center text-sm font-bold text-gray-600">Loan Name</th>
                                 <th class="text-center text-sm font-bold text-gray-600">Amount</th>
                                 <th class="text-center text-sm font-bold text-gray-600">Interest</th>
                                 <th class="text-center text-sm font-bold text-gray-600">Duration</th>
@@ -86,6 +87,9 @@
                             @foreach($activeLoanPackages as $index => $loanPackage)
                             <tr class="text-center border-b border-gray-100 hover:bg-gray-100 cursor-pointer" href="#">
                                 <td class=" px-6 py-4 text-md text-gray-900">{{ $index + 1 }}</td>
+                                <td class="px-6 py-4 text-md font-medium text-gray-900">
+                                    {{ $loanPackage->name }}
+                                </td>
                                 <td class="px-6 py-4 text-md font-medium text-gray-900">
                                     ${{ number_format($loanPackage->amount, 2) }}</td>
                                 <td class="px-6 py-4 text-md text-gray-600">{{ $loanPackage->interest_rate }}%</td>

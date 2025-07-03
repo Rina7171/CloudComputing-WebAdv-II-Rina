@@ -56,4 +56,43 @@ class LenderLoanPackageController extends Controller
             return redirect()->back()->withErrors(['error' => 'Failed to create loan package'])->withInput();
         }
     }
+
+    public function show($loanPackageId)
+    {
+        $loanPackage = LoanPackage::findOrFail($loanPackageId);
+        return view('lender.edit', compact('loanPackage'));
+    }
+
+
+    public function update(Request $request, $loanPackageId)
+    {
+        $validated = $request->validate([
+            'loan_name' => 'required|string|max:255',
+            'loan_amount' => 'required|numeric|min:1',
+            'interest_rate' => 'required|numeric|min:0.01|max:100',
+            'loan_duration' => 'required|integer|min:1',
+            'description' => 'nullable|string|max:1000',
+        ]);
+
+        try {
+            $lenderProfile = auth()->user()->lenderProfile;
+
+            $loanPackage = LoanPackage::where('id', $loanPackageId)
+                ->where('lender_id', $lenderProfile->id)
+                ->firstOrFail();
+
+            $loanPackage->name = $validated['loan_name'];
+            $loanPackage->amount = $validated['loan_amount'];
+            $loanPackage->interest_rate = $validated['interest_rate'];
+            $loanPackage->duration = $validated['loan_duration'];
+            $loanPackage->description = $request->description ?? null;
+            $loanPackage->save();
+
+            return redirect()->route('lender.dashboard')
+                ->with('success', 'Loan package updated successfully!');
+        } catch (\Exception $e) {
+            Log::error("Error updating loan package: " . $e->getMessage());
+            return redirect()->back()->withErrors(['error' => 'Failed to update loan package'])->withInput();
+        }
+    }
 }
