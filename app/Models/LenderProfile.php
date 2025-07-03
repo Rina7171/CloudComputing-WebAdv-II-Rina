@@ -31,6 +31,6 @@ class LenderProfile extends Model
 
     public function loanPackages()
     {
-        return $this->hasMany(LoanPackage::class);
+        return $this->hasMany(LoanPackage::class, 'lender_id');
     }
 }

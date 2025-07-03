@@ -5,6 +5,7 @@ use App\Http\Controllers\BorrowerProfileController;
 use App\Http\Controllers\BorrowerDashboardController;
 use App\Http\Controllers\BorrowerLoanTrackingController;
 use App\Http\Controllers\LenderDashboardController;
+use App\Http\Controllers\LenderLoanPackageController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -67,6 +68,10 @@ Route::middleware(['auth'])->prefix('lender')->group(function () {
     // Dashboard
     Route::get('/dashboard', [LenderDashboardController::class, 'index'])->name('lender.dashboard');
 
+    // Create loan package
+    Route::post('/loan-packages', [LenderLoanPackageController::class, 'store'])
+        ->name('lender.loan-packages.store');
+
     // Profile
     Route::get('/profile', function () {
         return view('lender.profile');
@@ -87,9 +92,8 @@ Route::middleware(['auth'])->prefix('lender')->group(function () {
     })->name('lender.payment-tracking');
 
     // Create loan package page
-    Route::get('/create-loan-package', function () {
-        return view('lender.create');
-    })->name('lender.create-loan-package');
+    Route::get('/create-loan-package', [LenderLoanPackageController::class, 'create'])
+        ->name('lender.create-loan-package');
 });
 
 
