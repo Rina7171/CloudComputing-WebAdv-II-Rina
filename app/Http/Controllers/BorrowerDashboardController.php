@@ -56,9 +56,6 @@ class BorrowerDashboardController extends Controller
         $totalRepaid = $activeLoans->sum(function ($loan) {
             return $loan->payments->where('status', 'paid')->sum('amount');
         });
-        // $upcomingPayments = $activeLoans->flatMap(function ($loan) {
-        //     return $loan->payments->where('status', 'pending')->take(1);
-        // })->sortBy('due_date')->take(3);
 
         Log::info('Active Loans:', $activeLoans->toArray());
         Log::info('Completed Loans:', $completedLoans->toArray());
@@ -124,6 +121,10 @@ class BorrowerDashboardController extends Controller
         $loanRequest->purpose = $attributes['purpose'];
         $loanRequest->status = 'pending';
         $loanRequest->save();
+
+        // Update the loan package status to requested
+        $loanPackage->status = 'requested';
+        $loanPackage->save();
 
         // Debug 
         Log::info('Loan request created:', $loanRequest->toArray());

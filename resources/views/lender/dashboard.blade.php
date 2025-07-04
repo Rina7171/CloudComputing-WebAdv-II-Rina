@@ -105,6 +105,10 @@
                                     <span
                                         class="text-yellow-600 px-2 py-1 rounded-md bg-yellow-100 border-2 border-yellow-600">Active</span>
                                     @endif
+                                    @if($loanPackage->status == 'requested')
+                                    <span
+                                        class="text-red-600 px-2 py-1 rounded-md bg-red-100 border-2 border-red-600">Requested</span>
+                                    @endif
                                 </td>
                                 <td class="px-4 py-4 text-md text-gray-600">
                                     <a href="{{ route('lender.loan-packages.show', $loanPackage->id) }}"
