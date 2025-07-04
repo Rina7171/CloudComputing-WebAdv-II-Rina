@@ -6,6 +6,7 @@ use App\Http\Controllers\BorrowerDashboardController;
 use App\Http\Controllers\BorrowerLoanTrackingController;
 use App\Http\Controllers\LenderDashboardController;
 use App\Http\Controllers\LenderLoanPackageController;
+use App\Http\Controllers\BorrowerLoanRequestController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -55,11 +56,11 @@ Route::middleware(['auth'])->prefix('borrower')->name('borrower.')->group(functi
     Route::put('/profile', [BorrowerProfileController::class, 'update'])->name('update-profile');
 
     // Send loan request
-    Route::get('/loans/{loanPackageId}', [BorrowerDashboardController::class, 'show'])
+    Route::get('/loans/{loanPackageId}', [BorrowerLoanRequestController::class, 'show'])
         ->name('loans.show');
-    Route::post('/loans/send-request/{loanPackageId}', [BorrowerDashboardController::class, 'sendRequest'])
+    Route::post('/loans/send-request/{loanPackageId}', [BorrowerLoanRequestController::class, 'sendRequest'])
         ->name('loans.send-request');
-    Route::delete('/loans/{loanPackageId}', [BorrowerDashboardController::class, 'destroy'])
+    Route::delete('/loans/{loanPackageId}', [BorrowerLoanRequestController::class, 'destroy'])
         ->name('loans.destroy');
 
     // Loan Tracking
