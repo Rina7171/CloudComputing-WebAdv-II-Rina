@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Http\Request;
 use App\Models\Loan;
+use App\Models\LoanPackage;
 
 
 class BorrowerLoanTrackingController extends Controller
@@ -31,10 +32,7 @@ class BorrowerLoanTrackingController extends Controller
     public function show($id)
     {
         $borrowerProfile = auth()->user()->borrowerProfile;
-        $loan = Loan::where('id', $id)
-            ->where('borrower_profile_id', $borrowerProfile->id)
-            ->with(['payments', 'lenderProfile.user'])
-            ->firstOrFail();
+        $loanPackage = LoanPackage::find($id);
 
         return view('borrower.loan-detail', compact('borrowerProfile', 'loan'));
     }

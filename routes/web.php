@@ -54,9 +54,16 @@ Route::middleware(['auth'])->prefix('borrower')->name('borrower.')->group(functi
     Route::get('/profile/edit', [BorrowerProfileController::class, 'edit'])->name('edit-profile');
     Route::put('/profile', [BorrowerProfileController::class, 'update'])->name('update-profile');
 
+    // Send loan request
+    Route::get('/loans/{loanPackageId}', [BorrowerDashboardController::class, 'show'])
+        ->name('loans.show');
+    Route::post('/loans/send-request/{loanPackageId}', [BorrowerDashboardController::class, 'sendRequest'])
+        ->name('loans.send-request');
+    Route::delete('/loans/{loanPackageId}', [BorrowerDashboardController::class, 'destroy'])
+        ->name('loans.destroy');
+
     // Loan Tracking
     Route::get('/loans/track', [BorrowerLoanTrackingController::class, 'index'])->name('loans.track');
-    Route::get('/loans/{loanId}', [BorrowerLoanTrackingController::class, 'show'])->name('loans.show');
     Route::post('/loans/{loanId}/payments/{paymentId}/make', [BorrowerLoanTrackingController::class, 'makePayment'])
         ->name('loans.make-payment');
 });

@@ -95,7 +95,7 @@
                             </a>
                             <button type="submit"
                                 class="px-6 py-2 bg-green-800 text-white font-medium rounded-md hover:bg-green-700 transition-colors">
-                                Create Loan Package
+                                Create
                             </button>
                         </div>
                     </form>

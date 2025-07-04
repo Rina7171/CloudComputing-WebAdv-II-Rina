@@ -130,7 +130,7 @@
                     @foreach($loanPackages->take(3) as $package)
                     <div
                         class="bg-white rounded-lg shadow-sm overflow-hidden hover:bg-gray-50 transition-shadow duration-200">
-                        <a href="#">
+                        <a href="{{ route('borrower.loans.show', $package->id) }}">
                             <div style="background-color:#4ade80"
                                 class="h-48 relative flex items-center justify-center">
                                 <div

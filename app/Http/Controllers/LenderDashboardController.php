@@ -25,6 +25,8 @@ class LenderDashboardController extends Controller
 
         Log::info("This is active loan packages: " . $activeLoanPackages);
 
+        // Get requested loan
+
 
         return view('lender.dashboard', compact(
             'lenderProfile',

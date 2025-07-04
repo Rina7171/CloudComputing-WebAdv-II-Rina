@@ -100,7 +100,7 @@
                             </a>
                             <button type="submit"
                                 class="px-6 py-2 bg-green-800 text-white font-medium rounded-md hover:bg-green-700 transition-colors">
-                                Update Loan Package
+                                Update
                             </button>
                         </div>
                     </form>
