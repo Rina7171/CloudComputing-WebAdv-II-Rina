@@ -145,7 +145,8 @@
             <div class="text-left mb-8">
                 <p class="text-3xl font-bold text-gray-900 mb-4">Requested loan</p>
             </div>
-
+            @if(isset($requestedLoans) && $requestedLoans->count() > 0)
+            @foreach($requestedLoans as $index => $loanRequest)
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {{-- Loan Card 1 --}}
                 <div
@@ -155,7 +156,7 @@
                         {{-- Status Badge --}}
                         <div
                             class="absolute top-3 right-3 bg-yellow-500 text-white px-2 py-1 rounded-full text-xs font-medium">
-                            Pending
+                            {{ $loanRequest->status }}
                         </div>
                     </div>
 
@@ -163,12 +164,15 @@
                     <div class="p-4">
                         {{-- Loan Details --}}
                         <div class="mb-4">
-                            <h3 class="text-gray-900 font-semibold text-lg mb-2">John Doe</h3>
+                            <h3 class="text-gray-900 font-semibold text-lg mb-2">
+                                {{ $loanRequest->borrowerProfile->name }}
+                            </h3>
                             <div class="space-y-1 text-sm text-gray-600">
-                                <p><span class="font-medium">Loan name:</span> Business expansion</p>
-                                <p><span class="font-medium">Amount:</span> $15,000</p>
-                                <p><span class="font-medium">Interest rate:</span> 10%</p>
-                                <p><span class="font-medium">Duration:</span> 1 day ago</p>
+                                <p><span class="font-medium">Loan name:</span> {{ $loanRequest->loan_name }}</p>
+                                <p><span class="font-medium">Amount:</span> ${{ $loanRequest->amount }}</p>
+                                <p><span class="font-medium">Interest rate:</span> {{ $loanRequest->interest_rate }}%
+                                </p>
+                                <p><span class="font-medium">Duration:</span> {{ $loanRequest->duration }} days</p>
                             </div>
                         </div>
 
@@ -188,7 +192,8 @@
                     </div>
                 </div>
             </div>
-
+            @endforeach
+            @endif
         </div>
 
 

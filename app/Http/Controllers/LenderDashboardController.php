@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use App\Models\LoanRequest;
 
 
 class LenderDashboardController extends Controller
@@ -17,7 +18,8 @@ class LenderDashboardController extends Controller
 
         if (!$lenderProfile) {
             auth()->logout();
-            return redirect()->route('login')->with('error', 'Login to access your dashboard');
+            return redirect()->route('login')
+                ->with('error', 'Login to access your dashboard');
         }
 
         // Get active loan packages
@@ -26,12 +28,17 @@ class LenderDashboardController extends Controller
         Log::info("This is active loan packages: " . $activeLoanPackages);
 
         // Get requested loan
+        $requestedLoans = LoanRequest::where('status', 'pending')
+            ->with('borrowerProfile')
+            ->get();
+
+        Log::info("This is requested loan: " . $requestedLoans);
 
 
         return view('lender.dashboard', compact(
             'lenderProfile',
             'activeLoanPackages',
-            'activeLoanPackages',
+            'requestedLoans',
         ));
     }
 }
