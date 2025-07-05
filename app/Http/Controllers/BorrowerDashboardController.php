@@ -49,7 +49,9 @@ class BorrowerDashboardController extends Controller
         Log::info('Pending Loan Requests:', $pendingLoanRequests->toArray());
 
         // Loan packages (LOAN PACKAGE)
-        $loanPackages = LoanPackage::with('lenderProfile.user')->get();
+        $loanPackages = LoanPackage::with('lenderProfile.user')
+            ->where('status', 'available')
+            ->get();
 
         // Loan summary calculation
         $totalBorrowed = $activeLoans->sum('amount');
