@@ -52,66 +52,6 @@
         <!-- section 2 loan list -->
         <div id="section2">
             <x-loan-list :loans="$activeLoans" title="Your Active Loans" />
-            <!-- <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
-                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Your Active Loans</h2>
-
-                    @if($activeLoans->count() > 0)
-                    <div class="overflow-x-auto">
-                        <table class="min-w-full bg-white">
-                            <thead class="bg-gray-100">
-                                <tr>
-                                    <th
-                                        class="py-3 px-4 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
-                                        Loan Name</th>
-                                    <th
-                                        class="py-3 px-4 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
-                                        Amount</th>
-                                    <th
-                                        class="py-3 px-4 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
-                                        Interest Rate</th>
-                                    <th
-                                        class="py-3 px-4 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
-                                        Next Payment</th>
-                                    <th
-                                        class="py-3 px-4 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
-                                        Lender</th>
-                                    <th
-                                        class="py-3 px-4 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
-                                        Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-gray-200">
-                                @foreach($activeLoans as $loan)
-                                <tr class="hover:bg-gray-50" onclick="showLoanDetails('{{ $loan->id }}')">
-                                    <td class="py-4 px-4 whitespace-nowrap">{{ $loan->loan_name }}</td>
-                                    <td class="py-4 px-4 whitespace-nowrap">${{ number_format($loan->amount, 2) }}</td>
-                                    <td class="py-4 px-4 whitespace-nowrap">{{ $loan->interest_rate }}%</td>
-                                    <td class="py-4 px-4 whitespace-nowrap">
-                                        @php
-                                        $nextPayment = $loan->payments->where('status', 'pending')->first();
-                                        @endphp
-                                        {{ $nextPayment ? $nextPayment->due_date : 'N/A' }}
-                                    </td>
-                                    <td class="py-4 px-4 whitespace-nowrap">{{ $loan->lenderProfile->user->name }}</td>
-                                    <td class="py-4 px-4 whitespace-nowrap">
-                                        <a href="#" class="text-green-600 hover:text-green-900">View Details</a>
-                                    </td>
-                                </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                    @else
-                    <div class="text-center py-4">
-                        <p class="text-gray-600">You don't have any active loans.</p>
-                        <a href="#"
-                            class="mt-4 inline-block px-6 py-2 bg-green-600 text-white font-medium rounded hover:bg-green-700">
-                            Apply for a Loan
-                        </a>
-                    </div>
-                    @endif
-                </div> -->
-
         </div>
 
         <!-- section3 loan package view -->
@@ -228,8 +168,8 @@
         </div>
 
         <script>
-        function createLoanCard(loan) {
-            return `
+            function createLoanCard(loan) {
+                return `
                 <div class="bg-white rounded-lg shadow-sm overflow-hidden hover:bg-gray-50 transition-shadow duration-200">
                 <a href="#">
                  <div style="background-color:#4ade80" class="h-48 relative flex items-center justify-center">
@@ -250,54 +190,54 @@
                 </a>  
                 </div>
             `;
-        }
-
-        function showLoanDetails(loanId) {
-            console.log("Being called", loanId);
-
-            window.location.href = `/borrower/loans/${loanId}`;
-        }
-
-        function loadMoreCards() {
-            const container = document.getElementById('cards-container');
-            const loadMoreBtn = document.getElementById('load-more-btn');
-
-            // Only load static data if container is empty
-            if (container.children.length > 0) {
-                return;
             }
 
-            // Get next batch of items
-            const nextItems = allLoanPackages.slice(loanPackagesShown, loanPackagesShown + packagesPerLoad);
+            function showLoanDetails(loanId) {
+                console.log("Being called", loanId);
 
-            // Add new cards to the container
-            nextItems.forEach(loan => {
-                container.innerHTML += createLoanCard(loan);
+                window.location.href = `/borrower/loans/${loanId}`;
+            }
+
+            function loadMoreCards() {
+                const container = document.getElementById('cards-container');
+                const loadMoreBtn = document.getElementById('load-more-btn');
+
+                // Only load static data if container is empty
+                if (container.children.length > 0) {
+                    return;
+                }
+
+                // Get next batch of items
+                const nextItems = allLoanPackages.slice(loanPackagesShown, loanPackagesShown + packagesPerLoad);
+
+                // Add new cards to the container
+                nextItems.forEach(loan => {
+                    container.innerHTML += createLoanCard(loan);
+                });
+
+                loanPackagesShown += nextItems.length;
+
+                // Hide button if all items are shown
+                if (loanPackagesShown >= allLoanPackages.length) {
+                    loadMoreBtn.style.display = 'none';
+                }
+            }
+
+            // Initialize when DOM is loaded
+            document.addEventListener('DOMContentLoaded', function() {
+                const container = document.getElementById('cards-container');
+
+                // Only load static data if no dynamic data
+                if (container && container.children.length === 0) {
+                    loadMoreCards();
+                }
+
+                // Add click event to load more button
+                const loadMoreBtn = document.getElementById('load-more-btn');
+                if (loadMoreBtn) {
+                    loadMoreBtn.addEventListener('click', loadMoreCards);
+                }
             });
-
-            loanPackagesShown += nextItems.length;
-
-            // Hide button if all items are shown
-            if (loanPackagesShown >= allLoanPackages.length) {
-                loadMoreBtn.style.display = 'none';
-            }
-        }
-
-        // Initialize when DOM is loaded
-        document.addEventListener('DOMContentLoaded', function() {
-            const container = document.getElementById('cards-container');
-
-            // Only load static data if no dynamic data
-            if (container && container.children.length === 0) {
-                loadMoreCards();
-            }
-
-            // Add click event to load more button
-            const loadMoreBtn = document.getElementById('load-more-btn');
-            if (loadMoreBtn) {
-                loadMoreBtn.addEventListener('click', loadMoreCards);
-            }
-        });
         </script>
     </div>
 </x-dashboard>

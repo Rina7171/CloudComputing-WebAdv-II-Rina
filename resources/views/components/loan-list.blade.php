@@ -32,14 +32,18 @@
                         <span class="px-6 py-1 text-xs rounded-full 
                                 {{ $loan->status === 'active' ? 'bg-blue-100 text-blue-800' : 
                                    ($loan->status === 'completed' ? 'bg-green-100 text-green-800' : 
-                                   'bg-gray-100 text-gray-800') }}">
+                                   ($loan->status === 'cancelled' ? 'bg-red-100 text-red-800' : 
+                                   'bg-gray-100 text-gray-800')) }}">
                             {{ ucfirst($loan->status) }}
                         </span>
                     </td>
                     <td class="px-4 py-4 text-sm text-gray-600">
-                        <a href="{{ route('borrower.loans.track') }}" class="text-green-600 hover:text-green-900">
-                            Track Payments
-                        </a>
+                        <form action="{{ route('borrower.loans.track', $loan) }}" method="GET">
+                            <button type="submit"
+                                class="text-blue-600 hover:text-blue-500 border-2 border-blue-600 bg-blue-100 font-bold rounded-md px-4 py-2">
+                                View
+                            </button>
+                        </form>
                     </td>
                 </tr>
                 @endforeach

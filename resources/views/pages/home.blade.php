@@ -43,7 +43,7 @@
                     </h1>
                     <p class="text-xl mb-8">Lend as little as $20 to create a more equitable world</p>
                     @auth
-                    <a href="{{auth()->user()->role==="borrower" ? route('borrower.dashboard') : route('dashboard.lender')}}"
+                    <a href="{{auth()->user()->role==="borrower" ? route('borrower.dashboard') : route('lender.dashboard')}}"
                         class="inline-block border-2 border-white rounded-lg text-white px-8 py-3 text-lg hover:bg-white hover:text-green-600 transition-colors duration-300">
                         Get started today
                     </a>
