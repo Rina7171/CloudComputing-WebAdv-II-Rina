@@ -102,7 +102,7 @@ class LenderLoanRequestController extends Controller
 
         $amount = $loan->amount;
         $interestRate = $loan->interest_rate / 100; // Convert percentage to decimal
-        $duration = $loan->duration;
+        $duration = (int)$loan->duration;
         $startDate = Carbon::parse($loan->start_date);
 
         // Calculate monthly interest rate
@@ -126,6 +126,7 @@ class LenderLoanRequestController extends Controller
         $remainingPrincipal = $amount;
 
         for ($i = 1; $i <= $duration; $i++) {
+            Log::info('Create payment for month: ' . $i);
             // Calculate interest for this payment
             $interestPayment = round($remainingPrincipal * $monthlyInterestRate, 2);
 
@@ -150,8 +151,6 @@ class LenderLoanRequestController extends Controller
             $payment->due_date = $dueDate;
             $payment->status = 'pending';
             $payment->save();
-
-            Log::info("Created payment #{$i}: Amount: ${$monthlyPayment}, Principal: ${$principalPayment}, Interest: ${$interestPayment}, Due: {$dueDate}");
 
             // Update remaining principal for next iteration
             $remainingPrincipal -= $principalPayment;
