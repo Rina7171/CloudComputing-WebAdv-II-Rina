@@ -13,8 +13,7 @@
         <div class=" sm:block ">
             <div class="flex gap-4 items-center">
                 <a href="#section2" class="text-gray-700 hover:text-gray-900 font-medium">Loan List</a>
-                <a href="{{ route('borrower.loans.track') }}"
-                    class="text-gray-700 hover:text-gray-900 font-medium">Tracking</a>
+                <a href="/borrower/loans/track" class="text-gray-700 hover:text-gray-900 font-medium">Tracking</a>
                 <a href="#section4" class="text-gray-700 hover:text-gray-900 font-medium">Loan History</a>
                 <!-- Profile Avatar -->
                 <a href="{{ route('borrower.profile') }}">

@@ -49,8 +49,13 @@ Route::get('/success', function () {
 // Borrower pages ------------------------------------------------------------
 
 Route::middleware(['auth'])->prefix('borrower')->name('borrower.')->group(function () {
-    // Dashboard
+    // Dashboard 
     Route::get('/dashboard', [BorrowerDashboardController::class, 'index'])->name('dashboard');
+
+    // Loan Tracking
+    Route::get('/loans/track', [BorrowerLoanTrackingController::class, 'index'])->name('loans.track');
+    Route::post('/loans/{loanId}/payments/{paymentId}/make', [BorrowerLoanTrackingController::class, 'makePayment'])
+        ->name('loans.make-payment');
 
     // Profile
     Route::get('/profile', [BorrowerProfileController::class, 'show'])->name('profile');
@@ -62,11 +67,6 @@ Route::middleware(['auth'])->prefix('borrower')->name('borrower.')->group(functi
         ->name('loans.show');
     Route::post('/loans/send-request/{loanPackageId}', [BorrowerLoanRequestController::class, 'sendRequest'])
         ->name('loans.send-request');
-
-    // Loan Tracking
-    Route::get('/loans/track', [BorrowerLoanTrackingController::class, 'index'])->name('loans.track');
-    Route::post('/loans/{loanId}/payments/{paymentId}/make', [BorrowerLoanTrackingController::class, 'makePayment'])
-        ->name('loans.make-payment');
 });
 
 

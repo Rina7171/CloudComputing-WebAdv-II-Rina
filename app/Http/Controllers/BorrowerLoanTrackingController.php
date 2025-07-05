@@ -12,16 +12,17 @@ class BorrowerLoanTrackingController extends Controller
 {
     public function index()
     {
+        Log::info("Trying my best here");
+
         $borrowerProfile = auth()->user()->borrowerProfile;
+
+        if (!$borrowerProfile) {
+            return redirect()->route('login')->with('error', 'Please login first.');
+        }
+
         $loans = Loan::where('borrower_profile_id', $borrowerProfile->id)
             ->with(['payments', 'lenderProfile.user'])
             ->get();
-
-        if ($loans->isEmpty()) {
-            // If borrower has no loans
-            return redirect()->route('borrower.dashboard')
-                ->with('warning', 'You have no active loans to track.');
-        }
 
         Log::info("Borrower profile: " . $borrowerProfile);
         Log::info("Loans data: " . $loans->toJson());
