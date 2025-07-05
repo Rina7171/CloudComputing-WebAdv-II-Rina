@@ -15,6 +15,7 @@ class LoanPackage extends Model
         'duration',
         'name',
         'description',
+        'status'
     ];
 
     protected $casts = [
@@ -30,5 +31,10 @@ class LoanPackage extends Model
     public function loans()
     {
         return $this->hasMany(Loan::class, 'loanpackage_id');
+    }
+
+    public function loanRequests()
+    {
+        return $this->hasMany(LoanRequest::class, 'loan_package_id');
     }
 }

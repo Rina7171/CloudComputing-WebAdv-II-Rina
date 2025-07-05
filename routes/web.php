@@ -7,6 +7,7 @@ use App\Http\Controllers\BorrowerLoanTrackingController;
 use App\Http\Controllers\LenderDashboardController;
 use App\Http\Controllers\LenderLoanPackageController;
 use App\Http\Controllers\BorrowerLoanRequestController;
+use App\Http\Controllers\LenderLoanRequestController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -110,6 +111,12 @@ Route::middleware(['auth'])->prefix('lender')->group(function () {
     // Create loan package page
     Route::get('/create-loan-package', [LenderLoanPackageController::class, 'create'])
         ->name('lender.create-loan-package');
+
+    // Loan Request approval
+    Route::post('/loan-requests/{loanRequestId}/approve', [LenderLoanRequestController::class, 'approve'])
+        ->name('lender.loan-requests.approve');
+    Route::post('/loan-requests/{loanRequestId}/reject', [LenderLoanRequestController::class, 'reject'])
+        ->name('lender.loan-requests.reject');
 });
 
 

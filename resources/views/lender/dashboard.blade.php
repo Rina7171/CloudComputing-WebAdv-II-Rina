@@ -146,57 +146,80 @@
                 <p class="text-3xl font-bold text-gray-900 mb-4">Requested loan</p>
             </div>
             @if(isset($requestedLoans) && $requestedLoans->count() > 0)
-            @foreach($requestedLoans as $index => $loanRequest)
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {{-- Loan Card 1 --}}
-                <div
-                    class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow duration-200">
-                    {{-- Image Placeholder --}}
-                    <div class="w-full h-48 bg-green-600 relative">
-                        {{-- Status Badge --}}
-                        <div
-                            class="absolute top-3 right-3 bg-yellow-500 text-white px-2 py-1 rounded-full text-xs font-medium">
-                            {{ $loanRequest->status }}
-                        </div>
-                    </div>
-
-                    {{-- Card Content --}}
-                    <div class="p-4">
-                        {{-- Loan Details --}}
-                        <div class="mb-4">
-                            <h3 class="text-gray-900 font-semibold text-lg mb-2">
-                                {{ $loanRequest->borrowerProfile->name }}
-                            </h3>
-                            <div class="space-y-1 text-sm text-gray-600">
-                                <p><span class="font-medium">Loan name:</span> {{ $loanRequest->loan_name }}</p>
-                                <p><span class="font-medium">Amount:</span> ${{ $loanRequest->amount }}</p>
-                                <p><span class="font-medium">Interest rate:</span> {{ $loanRequest->interest_rate }}%
-                                </p>
-                                <p><span class="font-medium">Duration:</span> {{ $loanRequest->duration }} days</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                @foreach($requestedLoans as $index => $loanRequest)
+                <div class="">
+                    {{-- Loan Card 1 --}}
+                    <div
+                        class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow duration-200">
+                        {{-- Image Placeholder --}}
+                        <div class="w-full h-48 bg-green-600 relative">
+                            {{-- Status Badge --}}
+                            <div
+                                class="absolute top-3 right-3 bg-yellow-500 text-white px-3 py-1 rounded-full text-md font-medium">
+                                @if($loanRequest->status == 'pending')
+                                Pending
+                                @elseif($loanRequest->status == 'approved')
+                                Approved
+                                @elseif($loanRequest->status == 'rejected')
+                                Rejected
+                                @endif
                             </div>
                         </div>
 
-                        {{-- Action Buttons --}}
-                        <div class=" -mx-4 -mb-4 p-4">
-                            <div class="flex gap-3">
-                                <button
-                                    class="flex-1 px-4 py-2 border-2 border-green-700 text-green-700 rounded hover:bg-green-700 hover:text-white transition-colors duration-200">
-                                    Deny
-                                </button>
-                                <button
-                                    class="flex-1 px-4 py-2 bg-green-700 text-white rounded hover:bg-green-800 hover:text-green-700 transition-colors duration-200">
-                                    Accept
-                                </button>
+                        {{-- Card Content --}}
+                        <div class="p-4">
+                            {{-- Loan Details --}}
+                            <div class="mb-4">
+                                <h3 class="text-gray-900 font-semibold text-lg mb-2">
+                                    {{ $loanRequest->borrowerProfile->name }}
+                                </h3>
+                                <div class="space-y-1 text-md text-gray-600">
+                                    <p><span class="font-bold">Loan name:</span> {{ $loanRequest->loan_name }}</p>
+                                    <p><span class="font-bold">Amount:</span> ${{ $loanRequest->amount }}</p>
+                                    <p><span class="font-bold">Interest rate:</span>
+                                        {{ $loanRequest->interest_rate }}%
+                                    </p>
+                                    <p><span class="font-bold">Duration:</span> {{ $loanRequest->duration }} days</p>
+                                </div>
+                            </div>
+
+                            {{-- Action Buttons --}}
+                            <div class=" -mx-4 -mb-4 p-4">
+                                <div class="flex gap-3 justify-start items-center">
+                                    @if($loanRequest->status == 'pending')
+                                    <form action="{{ route('lender.loan-requests.reject', $loanRequest->id) }}"
+                                        method="POST">
+                                        @csrf
+                                        @method('POST')
+                                        <button
+                                            class="flex-1 px-4 py-2 border-2 border-green-700 text-green-700 rounded hover:bg-green-700 hover:text-white transition-colors duration-200">
+                                            Deny
+                                        </button>
+                                    </form>
+                                    @endif
+                                    @if($loanRequest->status == 'pending')
+                                    <form action="{{ route('lender.loan-requests.approve', $loanRequest->id) }}"
+                                        method="POST">
+                                        @csrf
+                                        @method('POST')
+                                        <button
+                                            class="flex-1 px-4 py-2 bg-green-700 border-2 border-green-700 text-white rounded hover:bg-green-800 hover:text-green-700 transition-colors duration-200">
+                                            Accept
+                                        </button>
+                                    </form>
+                                    @endif
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
+                @endforeach
             </div>
-            @endforeach
+            @else
+            <div class="text-center text-gray-500">No requested loans found</div>
             @endif
         </div>
-
-
 
 
         <!-- section4 loan history -->
@@ -205,10 +228,5 @@
                 Loan History
             </x-loan-history>
         </div>
-
-
-
-
-
 
 </x-dashboard>

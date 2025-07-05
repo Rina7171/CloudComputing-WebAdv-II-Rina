@@ -50,6 +50,7 @@ class BorrowerLoanRequestController extends Controller
 
         $loanRequest = new LoanRequest();
         $loanRequest->borrower_profile_id = $borrowerProfile->id;
+        $loanRequest->loan_package_id = $loanPackageId;
         $loanRequest->loan_name = $attributes['name'];
         $loanRequest->amount = $attributes['amount'];
         $loanRequest->interest_rate = $attributes['interest_rate'];
