@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use App\Models\LoanRequest;
-
+use App\Models\Loan;
 
 class LenderDashboardController extends Controller
 {
@@ -34,11 +34,19 @@ class LenderDashboardController extends Controller
 
         Log::info("This is requested loan: " . $requestedLoans);
 
+        // Get completed loans
+        $completedLoans = Loan::where('status', 'completed')
+            ->with('borrowerProfile')
+            ->get();
+
+        Log::info("This is completed loans: " . $completedLoans);
+
 
         return view('lender.dashboard', compact(
             'lenderProfile',
             'activeLoanPackages',
             'requestedLoans',
+            'completedLoans'
         ));
     }
 }
