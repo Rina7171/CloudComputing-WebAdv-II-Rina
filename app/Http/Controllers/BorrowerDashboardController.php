@@ -31,7 +31,7 @@ class BorrowerDashboardController extends Controller
         // DEBUG LOG
         Log::info('Active Loans:', $activeLoans->toArray());
 
-        // Completed loan (LOAN)
+        // Completed loan (LOAN) Display in the Loan History section
         $completedLoans = Loan::where('borrower_profile_id', $borrowerProfile->id)
             ->where('status', 'completed')
             ->with('lenderProfile.user')
@@ -71,7 +71,6 @@ class BorrowerDashboardController extends Controller
             'loanPackages',
             'totalBorrowed',
             'totalRepaid',
-            // 'upcomingPayments'
         ));
     }
 }

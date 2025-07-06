@@ -114,57 +114,7 @@
 
         <!-- section4 loan history -->
         <div id="section4">
-            <x-loan-history>
-                <div class="bg-white rounded-lg shadow-lg p-6">
-                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Loan History</h2>
-
-                    @if($completedLoans->count() > 0)
-                    <div class="overflow-x-auto">
-                        <table class="min-w-full bg-white">
-                            <thead class="bg-gray-100">
-                                <tr>
-                                    <th
-                                        class="py-3 px-4 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
-                                        Loan Name</th>
-                                    <th
-                                        class="py-3 px-4 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
-                                        Amount</th>
-                                    <th
-                                        class="py-3 px-4 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
-                                        Interest Rate</th>
-                                    <th
-                                        class="py-3 px-4 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
-                                        Duration</th>
-                                    <th
-                                        class="py-3 px-4 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
-                                        Lender</th>
-                                    <th
-                                        class="py-3 px-4 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
-                                        Completion Date</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-gray-200">
-                                @foreach($completedLoans as $loan)
-                                <tr class="hover:bg-gray-50">
-                                    <td class="py-4 px-4 whitespace-nowrap">{{ $loan->loan_name }}</td>
-                                    <td class="py-4 px-4 whitespace-nowrap">${{ number_format($loan->amount, 2) }}</td>
-                                    <td class="py-4 px-4 whitespace-nowrap">{{ $loan->interest_rate }}%</td>
-                                    <td class="py-4 px-4 whitespace-nowrap">{{ $loan->duration }} months</td>
-                                    <td class="py-4 px-4 whitespace-nowrap">{{ $loan->lenderProfile->user->name }}</td>
-                                    <td class="py-4 px-4 whitespace-nowrap">{{ $loan->updated_at->format('M d, Y') }}
-                                    </td>
-                                </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                    @else
-                    <div class="text-center py-4">
-                        <p class="text-gray-600">You don't have any completed loans yet.</p>
-                    </div>
-                    @endif
-                </div>
-            </x-loan-history>
+            <x-loan-history :completedLoans="$completedLoans" />
         </div>
 
         <script>

@@ -86,9 +86,15 @@
 
                     <div class="flex flex-col items-center">
                         <p class="text-gray-600 font-medium mb-2">Remaining</p>
+                        @if($loan->amount - $loan->payments->where('status', 'paid')->sum('amount') > 0)
                         <p class="text-3xl font-bold text-red-500">
                             ${{ number_format($loan->amount - $loan->payments->where('status', 'paid')->sum('amount'), 2) }}
                         </p>
+                        @else
+                        <p class="text-3xl font-bold text-green-500">
+                            Paid
+                        </p>
+                        @endif
                     </div>
 
                     <div class="flex flex-col items-center">
@@ -97,7 +103,7 @@
                             @php
                             $nextPayment = $loan->payments->where('status', 'pending')->sortBy('due_date')->first();
                             @endphp
-                            {{ $nextPayment ? $nextPayment->due_date : 'N/A' }}
+                            {{ $nextPayment ? $nextPayment->due_date : 'Paid' }}
                         </p>
                     </div>
                 </div>

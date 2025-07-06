@@ -19,7 +19,7 @@ return new class extends Migration
             $table->decimal('interest', 15, 2);
             $table->date('due_date');
             $table->date('payment_date')->nullable();
-            $table->string('status')->default('pending');
+            $table->string('status')->default('pending'); // pending, paid
             $table->timestamps();
         });
     }
