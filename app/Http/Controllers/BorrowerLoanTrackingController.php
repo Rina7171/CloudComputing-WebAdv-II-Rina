@@ -20,14 +20,19 @@ class BorrowerLoanTrackingController extends Controller
             return redirect()->route('login')->with('error', 'Please login first.');
         }
 
-        $loans = Loan::where('borrower_profile_id', $borrowerProfile->id)
-            ->with(['payments', 'lenderProfile.user'])
-            ->get();
+        $loan = Loan::where('borrower_profile_id', $borrowerProfile->id)
+            ->where('status', 'active')
+            ->with(['payments' => function ($query) {
+                $query->orderBy('due_date', 'asc');
+            }, 'lenderProfile.user'])
+            ->latest()
+            ->first();
+
+        Log::info("Loan: " . $loan);
 
         Log::info("Borrower profile: " . $borrowerProfile);
-        Log::info("Loans data: " . $loans->toJson());
 
-        return view('borrower.tracking', compact('borrowerProfile', 'loans'));
+        return view('borrower.tracking', compact('borrowerProfile', 'loan'));
     }
 
     public function show($id)

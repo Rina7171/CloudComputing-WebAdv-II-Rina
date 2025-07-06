@@ -9,6 +9,8 @@
                 <p class="text-gray-600">Monitor Your Loans Here</p>
             </div>
 
+
+            @if($loan != null)
             <!-- section 1: Overview -->
             <div id="section1"
                 class="flex w-full justify-between gap-4 items-stretch bg-white rounded-lg border border-gray-200 p-6 shadow-sm">
@@ -36,14 +38,13 @@
                     <div class="inline-flex items-center">
                         <div class="mr-12">
                             <h2 class="text-xl font-semibold text-gray-900 mb-2">Your Active Loans</h2>
-                            <span class="text-gray-600">You got {{ $loans->sum(function($loan) { 
-                                    return $loan->payments->where('status', 'pending')->count(); 
-                                }) }} payments pending</span>
+                            <span class="text-gray-600">You got
+                                {{ $loan->payments->where('status', 'pending')->count() }} payments pending</span>
                         </div>
 
                         <div class="flex items-center">
                             <span class="text-4xl font-bold text-gray-900">
-                                {{ $loans->count() }}
+                                {{ $loan->count() }}
                             </span>
                         </div>
                     </div>
@@ -56,12 +57,13 @@
                 <p class="text-gray-600">Overview of all your loans</p>
             </div>
 
-            @foreach($loans as $loan)
+            @if($loan != null)
             <!-- Loan Block - Repeat for each loan -->
             <div class="bg-white rounded-lg border border-gray-200 p-6 shadow-sm mb-8">
                 <div class="flex justify-between items-center mb-4 ">
                     <h2 class="text-xl font-bold text-gray-900">
-                        {{ $loan->loan_name }} <span class="text-sm text-gray-500">(ID: {{ $loan->id }})</span>
+                        {{ $loan->loan_name }} <span class="text-sm text-gray-500">(ID:
+                            {{ $loan->id }})</span>
                     </h2>
                     <span
                         class="px-3 py-1 bg-{{ $loan->status === 'active' ? 'green' : ($loan->status === 'completed' ? 'blue' : 'gray') }}-100 
@@ -101,7 +103,8 @@
                         <p class="text-gray-600 font-medium mb-2">Next Due Date</p>
                         <p class="text-3xl font-bold text-gray-900">
                             @php
-                            $nextPayment = $loan->payments->where('status', 'pending')->sortBy('due_date')->first();
+                            $nextPayment = $loan->payments->where('status',
+                            'pending')->sortBy('due_date')->first();
                             @endphp
                             {{ $nextPayment ? $nextPayment->due_date : 'Paid' }}
                         </p>
@@ -170,16 +173,13 @@
                     </tbody>
                 </table>
             </div>
-            @endforeach
+            @endif
+            @endif
 
             <!-- No Loans Message -->
-            @if($loans->isEmpty())
+            @if($loan == null)
             <div class="bg-white rounded-lg border border-gray-200 p-6 shadow-sm text-center">
                 <p class="text-gray-600">You don't have any loans to track.</p>
-                <a href="{{ route('borrower.loan-requests.create') }}"
-                    class="inline-block px-6 py-2 mt-4 bg-green-600 text-white font-medium rounded-md hover:bg-green-700 transition-colors">
-                    Apply for a Loan
-                </a>
             </div>
             @endif
 
