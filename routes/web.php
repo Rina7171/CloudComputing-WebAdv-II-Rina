@@ -67,6 +67,10 @@ Route::middleware(['auth'])->prefix('borrower')->name('borrower.')->group(functi
         ->name('loans.show');
     Route::post('/loans/send-request/{loanPackageId}', [BorrowerLoanRequestController::class, 'sendRequest'])
         ->name('loans.send-request');
+
+    // Make payment 
+    Route::post('/loans/{loanId}/payments', [BorrowerLoanTrackingController::class, 'makePayment'])
+        ->name('loans.payments.store');
 });
 
 
@@ -88,7 +92,7 @@ Route::middleware(['auth'])->prefix('lender')->group(function () {
     Route::put('/loan-packages/{loanPackageId}', [LenderLoanPackageController::class, 'update'])
         ->name('lender.loan-packages.update');
 
-    // Profile
+    // Profile lender
     Route::get('/profile', function () {
         return view('lender.profile');
     })->name('lender.profile');

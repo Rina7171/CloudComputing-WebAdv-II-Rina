@@ -40,6 +40,9 @@ class BorrowerLoanTrackingController extends Controller
 
     public function makePayment(Request $request, $loanId, $paymentId)
     {
+        Log::info("Making payment for loan: " . $loanId . " and payment: " . $paymentId);
+
+
         $borrowerProfile = auth()->user()->borrowerProfile;
         $loan = Loan::where('id', $loanId)
             ->where('borrower_profile_id', $borrowerProfile->id)
@@ -49,15 +52,18 @@ class BorrowerLoanTrackingController extends Controller
 
         // Update payment status
         $payment->status = 'paid';
-        $payment->paid_date = now();
+        $payment->payment_date = now();
         $payment->save();
 
         // Check if all payments are completed
         $pendingPayments = $loan->payments()->where('status', 'pending')->count();
+
         if ($pendingPayments === 0) {
             $loan->status = 'completed';
             $loan->save();
         }
+
+        Log::info("Payment marked as complete!");
 
         return redirect()->back()->with('success', 'Payment marked as complete!');
     }
