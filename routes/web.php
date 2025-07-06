@@ -9,6 +9,7 @@ use App\Http\Controllers\LenderLoanPackageController;
 use App\Http\Controllers\BorrowerLoanRequestController;
 use App\Http\Controllers\LenderLoanRequestController;
 use App\Http\Controllers\LoanController;
+use App\Http\Controllers\LenderLoanTrackingController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -107,9 +108,8 @@ Route::middleware(['auth'])->prefix('lender')->group(function () {
     })->name('lender.rate-borrower');
 
     // Payment tracking
-    Route::get('/payment-tracking', function () {
-        return view('lender.payment-tracking');
-    })->name('lender.payment-tracking');
+    Route::get('/payment-tracking', [LenderLoanTrackingController::class, 'index'])
+        ->name('lender.payment-tracking');
 
     // Create loan package page
     Route::get('/create-loan-package', [LenderLoanPackageController::class, 'create'])
