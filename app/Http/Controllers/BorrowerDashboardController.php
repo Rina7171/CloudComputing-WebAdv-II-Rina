@@ -7,6 +7,7 @@ use App\Models\Loan;
 use App\Models\LoanRequest;
 use Illuminate\Support\Facades\Log;
 use App\Models\LoanPackage;
+use Illuminate\Support\Facades\Validator;
 
 class BorrowerDashboardController extends Controller
 {
@@ -30,7 +31,7 @@ class BorrowerDashboardController extends Controller
         // DEBUG LOG
         Log::info('Active Loans:', $activeLoans->toArray());
 
-        // Completed loan (LOAN)
+        // Completed loan (LOAN) Display in the Loan History section
         $completedLoans = Loan::where('borrower_profile_id', $borrowerProfile->id)
             ->where('status', 'completed')
             ->with('lenderProfile.user')
@@ -48,16 +49,15 @@ class BorrowerDashboardController extends Controller
         Log::info('Pending Loan Requests:', $pendingLoanRequests->toArray());
 
         // Loan packages (LOAN PACKAGE)
-        $loanPackages = LoanPackage::with('lenderProfile.user')->get();
+        $loanPackages = LoanPackage::with('lenderProfile.user')
+            ->where('status', 'available')
+            ->get();
 
         // Loan summary calculation
         $totalBorrowed = $activeLoans->sum('amount');
         $totalRepaid = $activeLoans->sum(function ($loan) {
             return $loan->payments->where('status', 'paid')->sum('amount');
         });
-        $upcomingPayments = $activeLoans->flatMap(function ($loan) {
-            return $loan->payments->where('status', 'pending')->take(1);
-        })->sortBy('due_date')->take(3);
 
         Log::info('Active Loans:', $activeLoans->toArray());
         Log::info('Completed Loans:', $completedLoans->toArray());
@@ -71,7 +71,6 @@ class BorrowerDashboardController extends Controller
             'loanPackages',
             'totalBorrowed',
             'totalRepaid',
-            'upcomingPayments'
         ));
     }
 }

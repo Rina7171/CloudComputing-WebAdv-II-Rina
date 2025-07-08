@@ -5,42 +5,49 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Http\Request;
 use App\Models\Loan;
+use App\Models\LoanPackage;
 
 
 class BorrowerLoanTrackingController extends Controller
 {
     public function index()
     {
-        $borrowerProfile = auth()->user()->borrowerProfile;
-        $loans = Loan::where('borrower_profile_id', $borrowerProfile->id)
-            ->with(['payments', 'lenderProfile.user'])
-            ->get();
+        Log::info("Trying my best here");
 
-        if ($loans->isEmpty()) {
-            // If borrower has no loans
-            return redirect()->route('borrower.dashboard')
-                ->with('warning', 'You have no active loans to track.');
+        $borrowerProfile = auth()->user()->borrowerProfile;
+
+        if (!$borrowerProfile) {
+            return redirect()->route('login')->with('error', 'Please login first.');
         }
 
-        Log::info("Borrower profile: " . $borrowerProfile);
-        Log::info("Loans data: " . $loans->toJson());
+        $loan = Loan::where('borrower_profile_id', $borrowerProfile->id)
+            ->where('status', 'active')
+            ->with(['payments' => function ($query) {
+                $query->orderBy('due_date', 'asc');
+            }, 'lenderProfile.user'])
+            ->latest()
+            ->first();
 
-        return view('borrower.tracking', compact('borrowerProfile', 'loans'));
+        Log::info("Loan: " . $loan);
+
+        Log::info("Borrower profile: " . $borrowerProfile);
+
+        return view('borrower.tracking', compact('borrowerProfile', 'loan'));
     }
 
-    // public function show($id)
-    // {
-    //     $borrowerProfile = auth()->user()->borrowerProfile;
-    //     $loan = Loan::where('id', $id)
-    //         ->where('borrower_profile_id', $borrowerProfile->id)
-    //         ->with(['payments', 'lenderProfile.user'])
-    //         ->firstOrFail();
+    public function show($id)
+    {
+        $borrowerProfile = auth()->user()->borrowerProfile;
+        $loanPackage = LoanPackage::find($id);
 
-    //     return view('borrower.loan-detail', compact('borrowerProfile', 'loan'));
-    // }
+        return view('borrower.loan-detail', compact('borrowerProfile', 'loan'));
+    }
 
     public function makePayment(Request $request, $loanId, $paymentId)
     {
+        Log::info("Making payment for loan: " . $loanId . " and payment: " . $paymentId);
+
+
         $borrowerProfile = auth()->user()->borrowerProfile;
         $loan = Loan::where('id', $loanId)
             ->where('borrower_profile_id', $borrowerProfile->id)
@@ -50,15 +57,18 @@ class BorrowerLoanTrackingController extends Controller
 
         // Update payment status
         $payment->status = 'paid';
-        $payment->paid_date = now();
+        $payment->payment_date = now();
         $payment->save();
 
         // Check if all payments are completed
         $pendingPayments = $loan->payments()->where('status', 'pending')->count();
+
         if ($pendingPayments === 0) {
             $loan->status = 'completed';
             $loan->save();
         }
+
+        Log::info("Payment marked as complete!");
 
         return redirect()->back()->with('success', 'Payment marked as complete!');
     }

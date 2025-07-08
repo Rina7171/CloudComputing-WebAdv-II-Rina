@@ -16,7 +16,7 @@
                 <a href="/borrower/loans/track" class="text-gray-700 hover:text-gray-900 font-medium">Tracking</a>
                 <a href="#section4" class="text-gray-700 hover:text-gray-900 font-medium">Loan History</a>
                 <!-- Profile Avatar -->
-                <a href="/borrower/profile">
+                <a href="{{ route('borrower.profile') }}">
                     <div
                         class="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center cursor-pointer hover:bg-gray-700">
                         <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">

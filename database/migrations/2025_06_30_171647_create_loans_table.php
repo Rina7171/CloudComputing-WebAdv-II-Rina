@@ -24,7 +24,7 @@ return new class extends Migration
             $table->string('payment_frequency')->default('monthly');
             $table->date('start_date');
             $table->date('end_date');
-            $table->string('status')->default('active');
+            $table->string('status')->default('active'); // active, completed
             $table->timestamps();
         });
     }

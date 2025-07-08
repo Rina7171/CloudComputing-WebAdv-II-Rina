@@ -13,11 +13,13 @@
             <div class="bg-green-100 rounded-lg p-6">
                 <div class="flex justify-between">
                     <div>
-                        <h2 class="text-lg font-semibold">John Smith - Borrower ID: #12345</h2>
-                        <p class="text-sm text-gray-600">Contact: john.smith@gmail.com</p>
+                        <h2 class="text-lg font-semibold">{{ $loan->borrowerProfile->firstname }}
+                            {{ $loan->borrowerProfile->lastname }} - Borrower ID: #{{ $loan->borrowerProfile->id }}
+                        </h2>
+                        <p class="text-sm text-gray-600">Contact: {{ $loan->borrowerProfile->email }}</p>
                     </div>
                     <div>
-                        <p class="text-sm text-gray-600">Loan ID: 23445243</p>
+                        <p class="text-sm text-gray-600">Loan ID: #{{ $loan->id }}</p>
                     </div>
                 </div>
             </div>
@@ -27,22 +29,32 @@
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
                     <div class="flex flex-col items-center">
                         <p class="text-gray-600 font-medium mb-2">Total Loan</p>
-                        <p class="text-3xl font-bold text-gray-900">$2,000</p>
+                        <p class="text-3xl font-bold text-gray-900">${{ $loan->amount }}</p>
                     </div>
 
                     <div class="flex flex-col items-center">
                         <p class="text-gray-600 font-medium mb-2">Total Repaid</p>
-                        <p class="text-3xl font-bold text-green-500">$500</p>
+                        <p class="text-3xl font-bold text-green-500">
+                            ${{ number_format($loan->payments->where('status', 'paid')->sum('amount'), 2) }}
+                        </p>
                     </div>
 
                     <div class="flex flex-col items-center">
                         <p class="text-gray-600 font-medium mb-2">Remaining</p>
-                        <p class="text-3xl font-bold text-red-500">$500</p>
+                        <p class="text-3xl font-bold text-red-500">
+                            ${{ number_format($loan->amount - $loan->payments->where('status', 'paid')->sum('amount'), 2) }}
+                        </p>
                     </div>
 
                     <div class="flex flex-col items-center">
                         <p class="text-gray-600 font-medium mb-2">Next Due Date</p>
-                        <p class="text-3xl font-bold text-gray-900">April 12, 2025</p>
+                        <p class="text-3xl font-bold text-gray-900">
+                            @php
+                            $nextPayment = $loan->payments->where('status',
+                            'pending')->sortBy('due_date')->first();
+                            @endphp
+                            {{ $nextPayment->due_date }}
+                        </p>
                     </div>
                 </div>
             </div>
@@ -78,50 +90,38 @@
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200">
-                            <!-- Loan row 1 - Ongoing -->
-                            <tr id="view-loan-details" class="hover:bg-gray-50">
-                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">1</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">$5,000</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">5%</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">23 April 25</td>
+                            @foreach($loan->payments as $index => $payment)
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                    {{ $index + 1 }}
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                    ${{ number_format($payment->amount, 2) }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                    ${{ number_format($payment->interest, 2) }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                    {{ $payment->due_date }}
+                                </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                    <span>On-going</span>
+                                    @if($payment->status == 'paid')
+                                    <span>Complete <span class="text-green-500">✓</span></span>
+                                    @else
+                                    <span>On going</span>
+                                    @endif
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
-                                    <button
-                                        class="px-4 py-1 border border-green-600 text-green-600 rounded-md hover:bg-green-600 hover:text-white transition-colors">
-                                        Mark as done
+                                    @if($payment->status == 'pending')
+                                    <button type="submit"
+                                        class="px-4 py-1 border border-rose-500 text-rose-500 rounded-md hover:bg-rose-500 hover:text-white transition-colors">
+                                        Not yet Paid
                                     </button>
-                                </td>
-                            </tr>
+                                    @else
+                                    <span class="text-sm text-gray-500">Done</span>
+                                    @endif
 
-                            <!-- Loan row 2 - Completed -->
-                            <tr id="view-loan-details" class="hover:bg-gray-50">
-                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">1</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">$5,000</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">5%</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">23 April 25</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                    <span>Complete <span class="text-green-500">✓</span></span>
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                    Done
                                 </td>
                             </tr>
-
-                            <!-- Loan row 3 - Completed -->
-                            <tr id="view-loan-details" class="hover:bg-gray-50">
-                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">1</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">$5,000</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">5%</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">23 April 25</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                    <span>Complete <span class="text-green-500">✓</span></span>
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                    Done
-                                </td>
-                            </tr>
+                            @endforeach
                         </tbody>
                     </table>
 

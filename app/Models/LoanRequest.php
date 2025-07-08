@@ -12,6 +12,7 @@ class LoanRequest extends Model
 
     protected $fillable = [
         'borrower_profile_id',
+        'loan_package_id',
         'loan_name',
         'amount',
         'interest_rate',
@@ -28,5 +29,10 @@ class LoanRequest extends Model
     public function loan()
     {
         return $this->hasOne(Loan::class);
+    }
+
+    public function loanPackage()
+    {
+        return $this->belongsTo(LoanPackage::class);
     }
 }

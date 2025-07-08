@@ -19,7 +19,7 @@ return new class extends Migration
             $table->decimal('interest', 15, 2);
             $table->date('due_date');
             $table->date('payment_date')->nullable();
-            $table->string('status')->default('pending');
+            $table->string('status')->default('pending'); // pending, paid
             $table->timestamps();
         });
     }
@@ -32,3 +32,13 @@ return new class extends Migration
         Schema::dropIfExists('loan_payments');
     }
 };
+
+// What is principle col? ----------------------------------------------------
+
+// amount: The total payment made by the borrower ($110).
+
+// principal: The part of the payment that reduces the loan balance ($100).
+
+// interest: The cost of borrowing the money ($10).
+
+// --------------------------------------------------------------------------

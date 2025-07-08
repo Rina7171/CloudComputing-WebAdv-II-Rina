@@ -11,6 +11,7 @@ class Loan extends Model
 
     protected $fillable = [
         'loan_request_id',
+        'loanpackage_id',
         'borrower_profile_id',
         'lender_profile_id',
         'loan_name',
@@ -35,7 +36,7 @@ class Loan extends Model
 
     public function loanPackage()
     {
-        return $this->belongsTo(LoanPackage::class);
+        return $this->belongsTo(LoanPackage::class, 'loanpackage_id');
     }
 
     public function payments()
