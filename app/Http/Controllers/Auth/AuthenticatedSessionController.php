@@ -34,7 +34,7 @@ class AuthenticatedSessionController extends Controller
         if ($role === 'lender') {
             return redirect()->route('dashboard.lender');
         } elseif ($role === 'borrower') {
-            return redirect()->route('dashboard.borrower');
+            return redirect()->route('borrower.dashboard');
         }
 
         return redirect()->intended(RouteServiceProvider::HOME);
