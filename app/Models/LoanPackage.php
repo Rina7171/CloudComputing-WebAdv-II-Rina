@@ -35,6 +35,6 @@ class LoanPackage extends Model
 
     public function loanRequests()
     {
-        return $this->hasMany(LoanRequest::class, 'loan_package_id');
+        return $this->hasMany(LoanRequest::class, 'loanpackage_id');//bos yiyi loan_package_id
     }
 }

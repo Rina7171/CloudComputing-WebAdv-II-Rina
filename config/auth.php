@@ -50,6 +50,10 @@ return [
             'driver'=>'session',
             'provider'=>'borrowers',
         ],
+        'api' => [
+            'driver' => 'sanctum',
+            'provider' => 'users',
+        ],
     ],
 
     /*

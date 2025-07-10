@@ -44,6 +44,11 @@ class Loan extends Model
         return $this->hasMany(LoanPayment::class);
     }
 
+ public function loanRequest()
+{
+    return $this->belongsTo(LoanRequest::class, 'loan_request_id');
+}
+
     public function getTotalRepaidAttribute()
     {
         return $this->payments()->where('status', 'paid')->sum('amount');

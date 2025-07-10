@@ -13,7 +13,8 @@ return new class extends Migration
     {
         Schema::create('lender_profiles', function (Blueprint $table) {
             $table->id();
-            $table->string('user_id'); // FK
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            // $table->string('user_id'); 
             $table->string('occupation');
             $table->string('salary_range');
             $table->string('address');

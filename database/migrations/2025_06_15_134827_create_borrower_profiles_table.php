@@ -14,7 +14,8 @@ return new class extends Migration
         Schema::create('borrower_profiles', function (Blueprint $table) {
 
             $table->id();
-            $table->string('user_id');
+            // $table->string('user_id');
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->string('occupation');
             $table->string('salary_range');
             $table->string('phone_number');
