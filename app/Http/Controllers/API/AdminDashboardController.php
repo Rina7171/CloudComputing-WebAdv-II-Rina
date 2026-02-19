@@ -139,7 +139,7 @@ class AdminDashboardController extends Controller
             'borrower_id' => $user->id,
             'borrower_name' => $user->borrowerProfile->user->firstname.' '.$user->borrowerProfile->user->lastname,
             'email' => $user->email,
-            'loanpackage_id' => $latestLoan->loanpackage_id,
+            'loanpackage_id' => $latestLoan?->loanpackage_id ?? null,
             'loan_status' => $latestLoan?->loanRequest?->status ? ucfirst($latestLoan->loanRequest->status): 'N/A',
             'package_details' => $latestLoan && $latestLoan->loanPackage ? [
                 'amount' => $latestLoan->loanPackage->amount,
